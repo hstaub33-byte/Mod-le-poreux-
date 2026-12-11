@@ -1,4 +1,5 @@
-﻿\section{Limites du modèle et extensions possibles}
+﻿% !TEX root = main.tex
+\section{Limites du modèle et extensions possibles}
 \label{sec:limites}
 
 Le modèle présenté constitue une première description de la réduction
@@ -15,20 +16,33 @@ extensions envisageables, classées selon leur nature physique.
 La réduction du \ce{CO2} est généralement en compétition avec la
 réaction de dégagement d'hydrogène (HER)~\cite{goyalCompetitionCO2Reduction2020} :
 \begin{align*}
-2\mathrm{H}^+ + 2e^- &\longrightarrow \mathrm{H}_2 \\
-2\mathrm{H_2O} + 2e^- &\longrightarrow \mathrm{H}_2 + 2\mathrm{OH}^-
+\ce{2H+ + 2e-} &\ce{-> H2} \\
+\ce{2H2O + 2e-} &\ce{-> H2 + 2OH-}
 \end{align*}
 
 La HER peut être introduite comme une réaction concurrente se
 produisant sur les sites catalytiques déjà considérés dans le modèle.
-Le courant total devient alors :
+La densité de courant interfaciale devient alors
 \begin{equation}
 j_{\mathrm{tot}}
 =
 j_{\mathrm{CO_2RR}}
 +
-j_{\mathrm{HER}}
+j_{\mathrm{HER}} ,
 \end{equation}
+chaque terme suivant sa propre loi de Butler--Volmer. Le code traite déjà ce
+cas : il accepte plusieurs réactions sur les mêmes sites
+(section~\ref{sec:multi_reactions}), et la HER s'ajoute par le fichier de
+données. La sélectivité se mesure alors par le rendement faradique en \ce{CO},
+\begin{equation}
+\mathrm{FE}_{\ce{CO}}
+=
+\frac{\displaystyle\int_{L_m}^{L_b} a_v^{\mathrm{cat}}\,\avg{j_{\mathrm{CO_2RR}}}^{sf}\,dz}
+     {\displaystyle\int_{L_m}^{L_b} a_v^{\mathrm{cat}}\,\avg{j_{\mathrm{tot}}}^{sf}\,dz} .
+\end{equation}
+Ce qui reste à faire relève des données plutôt que du modèle : paramètres
+cinétiques de la HER sur le catalyseur retenu et, pour la forme acide, suivi
+des protons, qui suppose de lever l'hypothèse 3 (migration).
 
 Une extension supplémentaire consisterait à lever l'hypothèse d'inertie
 électrochimique du support carboné. Les zones de carbone non recouvertes de
@@ -55,11 +69,34 @@ peuvent avoir lieu dans l'électrolyte :
 \end{align*}
 
 
+En milieu neutre ou basique, les réactions avec les ions hydroxyde dominent :
+\begin{align*}
+\ce{CO2 + OH-} &\rightleftharpoons \ce{HCO3-} \\
+\ce{HCO3- + OH-} &\rightleftharpoons \ce{CO3^{2-} + H2O}
+\end{align*}
+Les ions \ce{OH-} produits par la réduction du \ce{CO2} et par la HER
+augmentent le pH dans l'électrode, et ces réactions consomment alors du
+\ce{CO2} en volume, sans produire de \ce{CO}.
+
 Ces réactions acido-basiques contrôlent localement la concentration en
 protons et en ions hydroxyde, et donc le pH, ainsi que la répartition des
 espèces carbonées dissoutes. Elles influencent donc la concentration
 effective en \ce{CO2} disponible à proximité des sites catalytiques et
-peuvent affecter significativement les performances de l'électrode~\cite{loffelholzModelingElectrochemicalCO2022}.
+peuvent affecter significativement les performances de
+l'électrode~\cite{loffelholzModelingElectrochemicalCO2022}. Dans le modèle
+homogénéisé, elles ajoutent un terme source volumique
+$\varepsilon_l\avg{R_i^{\mathrm{hom}}}^l$ au second membre du
+bilan~\eqref{eq:proj_bilan}, à côté du terme interfacial
+$a_v^{\mathrm{cat}}\avg{R_i}^{sf}$.
+
+\subsubsection{Cinétique détaillée}
+
+La loi de Butler--Volmer utilisée décrit la réaction par une seule étape
+globale. Un mécanisme en plusieurs étapes, avec adsorption des intermédiaires
+sur le catalyseur, ferait dépendre les coefficients de transfert et les
+ordres de réaction de la surtension. Cette extension ne change pas la
+structure du modèle homogénéisé : seule l'expression de $\avg{j}^{sf}$ est
+modifiée.
 % ============================================================
 \subsection{Transport et description de l'électrolyte}
 
@@ -75,10 +112,11 @@ entre espèces dissoutes~\cite{psaltisComparisonNernstPlanckMaxwellStefan2010, n
 
 \subsubsection{Prise en compte des charges d'espace}
 
-Le modèle présenté repose sur l'hypothèse d'électroneutralité.
- Lorsque la longueur de Debye devient comparable à la taille
- caractéristique des pores, cette hypothèse n'est plus valable
-  et il devient nécessaire de résoudre explicitement l'équation de Poisson~\cite{bazantDiffuseChargeDynamicsElectrochemical2004} :
+Le modèle présenté repose sur l'hypothèse
+d'électroneutralité~\eqref{eq:electroneutre}. Lorsque la longueur de Debye
+devient comparable à la taille caractéristique des pores, cette hypothèse
+n'est plus valable et il devient nécessaire de résoudre explicitement
+l'équation de Poisson~\cite{bazantDiffuseChargeDynamicsElectrochemical2004} :
 
 \begin{equation}
 -\varepsilon_0 \varepsilon_r \Div\left(\Grad \varphi_l\right)
@@ -100,8 +138,11 @@ de charge surfacique associée à la double couche électrique impose la conditi
 
 où $\sigma_q$ est la charge portée par le solide et $\vec{n}$ est orienté du fluide vers le solide.
 
-Cette formulation permet de décrire explicitement les
- effets de charge d'espace et de double couche électrique, au prix d'un modèle plus complexe.
+Cette formulation permet de décrire explicitement les effets de charge
+d'espace et de double couche électrique, au prix d'un modèle plus complexe.
+Son homogénéisation est détaillée en annexe (équation~\eqref{eq:poisson_homo}), et
+l'ordre de grandeur de la longueur de Debye est discuté à la
+section~\ref{sec:adim}.
 
 \subsubsection{Effets stériques}
 
@@ -121,6 +162,10 @@ ajoutée au flux :
 \end{equation}
 
 où $a_j$ représente la taille caractéristique de l'espèce $j$~\cite{johnson<3PathwaysEnhance2023}.
+Cette correction n'est significative que là où la concentration totale
+approche l'empilement compact, c'est-à-dire dans la double couche : elle
+n'a de sens qu'avec la résolution de l'équation de Poisson, et pas dans le
+cadre électroneutre actuel.
 
 \subsubsection{Chargement de la double couche}
 
@@ -137,14 +182,16 @@ décompose alors en une contribution faradique et une contribution capacitive :
 \begin{equation}
 j_{\mathrm{tot}}
 =
-j_{\mathrm{far}}%jfar c'est j en général
+j_{\mathrm{far}}
 -
 C_{dl}\,\frac{\partial \eta_{\mathrm{ref}}}{\partial t},
 \end{equation}
 
-où $C_{dl}$ est la capacité surfacique de double couche et $\eta_{\mathrm{ref}}$ la
-surtension locale. Le signe moins vient de la convention $j > 0$ en réduction :
-lorsque la surtension devient plus négative, le courant capacitif est cathodique. Ce courant capacitif est proportionnel à la dérivée
+où $j_{\mathrm{far}}$ est la densité de courant faradique, notée $j$ dans le
+reste du rapport, $C_{dl}$ la capacité surfacique de double couche et
+$\eta_{\mathrm{ref}}$ la surtension locale. Le signe moins vient de la
+convention $j > 0$ en réduction : lorsque la surtension devient plus
+négative, le courant capacitif est cathodique. Ce courant capacitif est proportionnel à la dérivée
 temporelle de la surtension : il s'annule donc en régime stationnaire, cadre
 retenu dans ce travail, et seul le courant faradique subsiste. Sa prise en
 compte deviendrait nécessaire pour décrire la réponse dynamique de
@@ -174,9 +221,35 @@ i_n =
 \frac{\varphi_{s,1}-\varphi_{s,2}}{R_c},
 \end{equation}
 
-où $R_c$ est une résistance de contact surfacique. La limite $R_c \to 0$
-correspond au cas d'un contact parfait, pour lequel le potentiel solide est
-continu à travers le contact.
+où $R_c$ est une résistance de contact surfacique (en
+$\Omega\,\mathrm{m}^2$). La limite $R_c \to 0$ correspond au cas d'un
+contact parfait, pour lequel le potentiel solide est continu à travers le
+contact.
+
+Dans le modèle 1D, la résistance de contact la plus simple à introduire est
+celle entre le collecteur et l'électrode. La condition de Dirichlet
+$\avg{\varphi_s}^s = E$ en $z = L_m$ devient une condition de Robin,
+\begin{equation}
+\avg{\varphi_s}^s(L_m) = E - R_c\, I ,
+\end{equation}
+où $I$ est la densité de courant totale. Cela revient à ajouter une
+résistance série, et donc à réduire la surtension disponible.
+
+% ============================================================
+\subsubsection{Couche de diffusion à l'interface avec la phase homogène}
+
+Les concentrations sont imposées à l'interface avec la phase homogène,
+$\avg{C_i}^l(L_b) = C_i^{\mathrm{hom}}$, ce qui suppose cette phase
+parfaitement mélangée jusqu'à l'électrode. En pratique, une couche de
+diffusion d'épaisseur $\delta_N$ subsiste devant l'électrode, et son épaisseur
+dépend de l'agitation, notamment par le bullage. On peut la prendre en compte
+sans mailler la phase homogène, par une condition de Robin :
+\begin{equation}
+\avg{N_i}_z(L_b) = \frac{D_i}{\delta_N}\left(\avg{C_i}^l(L_b) - C_i^{\mathrm{hom}}\right) ,
+\end{equation}
+qui redonne la condition actuelle lorsque $\delta_N \to 0$. Pour le \ce{CO2},
+peu soluble, cette couche peut limiter le courant avant le transport dans
+l'électrode.
 
 % ============================================================
 \subsection{Hypothèses thermodynamiques}
@@ -208,6 +281,6 @@ perturbant le transport de matière~\cite{saccoModelingGasBubbleinduced2019}.
 
 \bigskip
 Ces extensions mettent en évidence les principales limites du modèle de base.
-La section suivante introduit plusieurs nombres adimensionnels afin de
+La section~\ref{sec:adim} introduit plusieurs nombres adimensionnels afin de
 quantifier l'importance relative du transport, de la réaction et des effets
 électrostatiques.
