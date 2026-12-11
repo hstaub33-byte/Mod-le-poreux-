@@ -2,106 +2,159 @@
 \section{Nombres adimensionnels}
 \label{sec:adim}
 
-Les limites du modèle présentées ci-dessus peuvent être analysées 
-plus quantitativement à l'aide de nombres adimensionnels. Le nombre 
-de Péclet, le nombre de Damköhler et la longueur de Debye adimensionnée 
-permettent d'évaluer l'importance relative des principaux mécanismes de 
-transport et de réaction, et de préciser le domaine de validité de plusieurs 
+Les limites du modèle présentées à la section~\ref{sec:limites} peuvent être
+analysées plus quantitativement à l'aide de nombres adimensionnels. Le nombre
+de Péclet, le nombre de Damköhler et la longueur de Debye adimensionnée
+permettent d'évaluer l'importance relative des principaux mécanismes de
+transport et de réaction, et de préciser le domaine de validité de plusieurs
 hypothèses simplificatrices.
+
+Ces nombres font intervenir deux échelles de longueur : l'épaisseur de
+l'électrode $l_e$, qui gouverne le transport dans le modèle homogénéisé, et la
+taille caractéristique des pores $\ell_p$, qui gouverne les phénomènes à
+l'échelle du pore. On les distingue dans la suite.
 
 \subsection{Péclet}
 
-Le nombre de Péclet compare la convection et la diffusion :
-
+Le nombre de Péclet compare la convection et la diffusion. Pour l'espèce $i$
+et à l'échelle de l'électrode :
 \begin{equation}
-Pe = \frac{\|\vec{v}\|\,l_e}{D_{\text{ref}}}
+\mathrm{Pe}_i = \frac{\|\vec{v}\|\,l_e}{D_i} .
 \end{equation}
 
-En partant des équations~\eqref{eq:nernst-planck},~\eqref{eq:conservation}, et en posant :
-
+En partant des équations~\eqref{eq:nernst-planck} et~\eqref{eq:conservation},
+on pose
 \begin{equation*}
-c^* = \frac{C_i}{C_{\text{ref}}}, \quad 
-\varphi_l^* = \frac{\varphi_l F}{RT}, \quad 
+c_i^* = \frac{C_i}{C_{\mathrm{ref}}}, \quad
+\varphi_l^* = \frac{F\varphi_l}{RT}, \quad
 \Grad^* = l_e\Grad, \quad
 \Div^* = l_e\Div, \quad
 \vec{u} = \frac{\vec{v}}{\|\vec{v}\|}, \quad
-t^* = \frac{t D_{\text{ref}}}{l_e^2}
+t^* = \frac{t\, D_i}{l_e^2},
 \end{equation*}
-où $\vec{u}$ est le vecteur unitaire porté par la vitesse : le nombre de Péclet,
-scalaire, en donne l'intensité, et $\vec{u}$ sa direction.
+où $\vec{u}$ est le vecteur unitaire porté par la vitesse : le nombre de
+Péclet, scalaire, en donne l'intensité, et $\vec{u}$ sa direction.
 
 En introduisant le flux adimensionné
-
 \[
-\vec{N}_i^*=\frac{\vec{N}_i\, l_e}{D_iC_{\rm ref}},
+\vec{N}_i^*=\frac{\vec{N}_i\, l_e}{D_iC_{\mathrm{ref}}},
 \]
-
-on obtient :
-
+on obtient
 \begin{equation*}
-\vec{N}_i^* = -\Grad^* c^* - z_i c^* \Grad^* \varphi_l^* + Pe\, c^* \vec{u}
+\vec{N}_i^* = -\Grad^* c_i^* - z_i c_i^* \Grad^* \varphi_l^* + \mathrm{Pe}_i\, c_i^* \vec{u}
+\end{equation*}
+et l'équation de conservation adimensionnée
+\begin{equation*}
+\frac{\partial c_i^*}{\partial t^*} + \Div^* \left(-\Grad^* c_i^* - z_i c_i^* \Grad^* \varphi_l^* + \mathrm{Pe}_i\, c_i^* \vec{u}\right) = 0 .
 \end{equation*}
 
-et l'équation de conservation adimensionnée :
+\paragraph{Configuration étudiée.} La vitesse normale à l'électrode est nulle
+(section~\ref{sec:projection}) : le nombre de Péclet construit sur la vitesse
+normale et sur $l_e$ est nul, et la convection disparaît du modèle 1D. Un
+écoulement parallèle à l'électrode reste possible. Son effet est mesuré par
+un nombre de Péclet à l'échelle du pore, $\|\vec{v}\|\,\ell_p/D_i$, qui
+contrôle la dispersion transverse : l'hypothèse 2 ($D^{\mathrm{disp}} = 0$)
+suppose que ce nombre reste petit devant 1.
 
-\begin{equation*}
-\frac{\partial c^*}{\partial t^*} + \Div^* \left(-\Grad^* c^* - z_i c^* \Grad^* \varphi_l^* + Pe\, c^* \vec{u}\right) = 0
-\end{equation*}
-%Je devrais sûrement enlevé la migration car là elle apparait aussi ou changé une phrase sans doute
-
-Le nombre de Péclet compare uniquement les contributions convective et diffusive, 
-il ne permet pas de quantifier l'importance du terme de migration.
+\paragraph{Migration.} Le nombre de Péclet compare uniquement les
+contributions convective et diffusive. L'adimensionnement montre que la
+migration n'introduit pas de nombre sans dimension supplémentaire : avec
+l'échelle de potentiel $RT/F$, son coefficient vaut $z_i$. Son importance
+relative est donc fixée par les variations du potentiel de l'électrolyte
+elles-mêmes : la migration est comparable à la diffusion dès que
+$\avg{\varphi_l}^l$ varie de quelques $RT/F \simeq 25{,}7$~mV à
+$25\,^\circ$C dans l'épaisseur. C'est ce que mesure, maille par maille, le
+nombre de Péclet de maille utilisé par le schéma numérique
+(section~\ref{sec:modelisation}).
 
 % ============================================================
 \subsection{Damköhler}
 
-Le nombre de Damköhler compare la vitesse de réaction surfacique à la diffusion :
-
+Le nombre de Damköhler compare la vitesse de la réaction interfaciale à la
+diffusion. La réaction ayant lieu sur les parois des pores, on le construit
+à l'échelle du pore, avec une densité de courant caractéristique
+$\bar{j}$ :
 \begin{equation}
-Da = \frac{j l_e}{F D_i C_{\text{ref}}}
+\mathrm{Da}_i = \frac{\bar{j}\,\ell_p}{n_eF\, D_i\, C_{\mathrm{ref}}} .
 \end{equation}
 
-En adimensionnant la condition limite~\eqref{eq:faraday}, on obtient :
-%Faudrait faire attention car Damkoler c'est sur toute la surface pas que sur avcat
-
+En adimensionnant la condition limite~\eqref{eq:faraday} avec $\ell_p$ comme
+longueur de référence, on obtient
 \begin{equation*}
--\vec{N}_i^* \cdot \vec{n} = Da \frac{\nu_i}{n_e}
+-\vec{n}\cdot\vec{N}_i^* = \nu_i\,\mathrm{Da}_i\,\frac{j}{\bar{j}}
+\qquad \text{sur } A_{sf}^{\mathrm{cat}},
 \end{equation*}
+le flux normal étant nul sur le reste de l'interface. Pour une cinétique du
+premier ordre, $j = n_eF\,k_r\,C_{\ce{CO2}}$, et le choix
+$\bar{j} = n_eF\,k_r\,C_{\mathrm{ref}}$ donne simplement
+$\mathrm{Da}_i = k_r\,\ell_p/D_i$.
 
-le flux normal étant nul sur le reste de l'interface. Ainsi défini, $Da$ caractérise 
-la compétition entre réaction interfaciale et diffusion à l'échelle de la surface 
-catalytique. Il est étroitement lié au module de Thiele~\cite{wanPotentialDependentThiele} 
-introduit précédemment, qui décrit la même compétition à l'échelle de l'électrode, 
-la couverture catalytique $\theta$ intervenant alors via l'aire spécifique active 
-$a_v^{\text{cat}} = \theta\, a_v$.
+\paragraph{Lien avec le module de Thiele.} Le module de Thiele décrit la même
+compétition entre réaction et diffusion, mais à l'échelle de l'électrode. En
+estimant l'aire spécifique par $a_v \sim \varepsilon_l/\ell_p$, avec
+$a_v^{\mathrm{cat}} = \theta\, a_v$ où $\theta$ est la couverture
+catalytique, et en écrivant $D_i^{\mathrm{eff}} = D_i/\tau$, la définition
+de $\phi$ donne, à un facteur géométrique près,
+\begin{equation}
+\phi^2 \sim \theta\,\tau\,\mathrm{Da}_i\left(\frac{l_e}{\ell_p}\right)^2 ,
+\qquad
+\left(\frac{\ell_p}{\delta}\right)^2 \sim \theta\,\tau\,\mathrm{Da}_i .
+\end{equation}
+Le module de Thiele est donc le nombre de Damköhler du pore amplifié par
+$(l_e/\ell_p)^2$ : une réaction lente à l'échelle du pore peut tout de même
+être limitée par la diffusion dans l'épaisseur si l'électrode est épaisse.
+La seconde relation traduit la condition $\ell_p \ll \delta$ de
+l'homogénéisation de la loi de Butler--Volmer
+(section~\ref{sec:homogeneisation}) : elle est vérifiée lorsque
+$\theta\,\tau\,\mathrm{Da}_i \ll 1$, c'est-à-dire lorsque la concentration
+reste uniforme à l'échelle d'un pore.
 
 % ============================================================
 \subsection{Longueur de Debye}
 
-La longueur de Debye compare l'épaisseur caractéristique de la double
-couche électrique à la taille caractéristique d'un pore $\ell_p$~\cite{dickinsonElectroneutralityApproximationElectrochemistry2011} :
-
+La longueur de Debye $\lambda_D$ est l'épaisseur caractéristique de la double
+couche électrique. On la compare à la taille caractéristique d'un pore
+$\ell_p$~\cite{dickinsonElectroneutralityApproximationElectrochemistry2011} ;
+pour un électrolyte symétrique $1:1$ de concentration $C_{\mathrm{ref}}$ :
 \begin{equation}
-\bar{\delta} = \frac{\lambda_0}{\ell_p}
+\bar{\delta} = \frac{\lambda_D}{\ell_p}
 = \frac{1}{\ell_p}
-\sqrt{\frac{\varepsilon RT}{2F^2 C_{\text{ref}}}}
+\sqrt{\frac{\varepsilon_0\varepsilon_r RT}{2F^2 C_{\mathrm{ref}}}} .
 \end{equation}
 
-En partant de l'équation de Poisson~\eqref{eq:poisson}, on adimensionne :
-
+En adimensionnant l'équation de Poisson~\eqref{eq:poisson} avec $\ell_p$
+comme longueur de référence, $\Grad^* = \ell_p\Grad$, on obtient
 \begin{equation}
-\quad \bar{\delta}^2 \Div^*\left(\Grad^* \varphi_l^*\right) = -\frac{1}{2}\sum_i z_i c_i^*
+\bar{\delta}^2\, \Div^*\left(\Grad^* \varphi_l^*\right) = -\frac{1}{2}\sum_i z_i c_i^* .
 \end{equation}
 
-Lorsque la longueur de Debye est très inférieure à la taille caractéristique des pores, 
-les effets de la double couche électrique restent confinés au voisinage des interfaces. 
-L'approximation d'électroneutralité, introduite dans l'équation~\eqref{eq:electroneutre} lors de la 
-présentation du modèle, est alors justifiée.
+Lorsque la longueur de Debye est très inférieure à la taille caractéristique
+des pores, $\bar{\delta} \ll 1$, le membre de gauche est négligeable hors
+d'une couche d'épaisseur $\lambda_D$ le long des parois : les effets de la
+double couche restent confinés au voisinage des interfaces, et
+l'approximation d'électroneutralité~\eqref{eq:electroneutre} est justifiée
+dans le volume des pores. Pour un électrolyte $1:1$ à $0{,}1$~mol\,L$^{-1}$
+dans l'eau à $25\,^\circ$C ($\varepsilon_r \simeq 78{,}5$), on trouve
+$\lambda_D \simeq 1$~nm, de sorte que $\bar{\delta}$ est de l'ordre de
+$10^{-3}$ pour des pores micrométriques.
+
+% ============================================================
+\subsection{Chute ohmique}
+
+L'hypothèse 4 (potentiels uniformes) se mesure de la même façon, en
+rapportant la chute ohmique dans l'épaisseur à l'échelle de potentiel de la
+cinétique, $RT/(\alpha_cF)$ : c'est le critère~\eqref{eq:critere_ohm}. Lorsqu'il
+n'est pas vérifié, la réaction se concentre près de la face par laquelle la
+phase la plus résistive amène le courant : l'interface avec la phase homogène
+si l'électrolyte est le plus résistif, le collecteur si c'est le solide, comme
+dans la solution de Newman et Tobias (section~\ref{sec:modelisation}).
 
 \bigskip
 
-Cette analyse adimensionnelle complète les développements précédents en précisant le domaine 
-de validité des principales hypothèses du modèle. Elle permet d’identifier, selon les conditions
- opératoires, les mécanismes susceptibles de gouverner le fonctionnement de l’électrode poreuse. 
- Les nombres de Péclet et de Damköhler, ainsi que la longueur de Debye adimensionnée, constitueront ainsi
-  une grille de lecture pour les simulations numériques à venir et pour l’évaluation du domaine de validité des modèles réduits.
+Cette analyse adimensionnelle précise le domaine de validité des principales
+hypothèses du modèle. Elle permet d'identifier, selon les conditions
+opératoires, les mécanismes susceptibles de gouverner le fonctionnement de
+l'électrode poreuse. Les nombres de Péclet et de Damköhler, le module de
+Thiele, la longueur de Debye adimensionnée et le critère de chute ohmique
+constituent ainsi une grille de lecture pour les simulations numériques et
+pour l'évaluation du domaine de validité des modèles réduits.
