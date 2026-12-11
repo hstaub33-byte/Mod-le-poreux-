@@ -14,9 +14,10 @@ modèle 1D général, puis la résolution du système non linéaire obtenu.
 
 \subsubsection{Cas diffusion--réaction : solution de Thiele}
 
-Dans le cas réduit étudié précédemment (régime stationnaire, transport
-purement diffusif, potentiels uniformes et cinétique du premier ordre), le
-système admet une solution analytique. Pour le \ce{CO2} et le \ce{CO}, avec
+Dans le cas réduit étudié aux sections~\ref{sec:thiele}
+et~\ref{sec:mod_act} (régime stationnaire, transport purement diffusif,
+potentiels uniformes et cinétique du premier ordre), le système admet une
+solution analytique. Pour le \ce{CO2} et le \ce{CO}, avec
 $\zeta = (z - L_m)/l_e \in [0, 1]$, le collecteur en $\zeta = 0$ et
 l'interface avec la phase homogène en $\zeta = 1$ :
 \begin{align}
@@ -44,7 +45,7 @@ dès que $\phi\zeta \gg 1$, si bien que
 \eta_E \simeq \frac{1}{\phi} .
 \label{eq:ref_phi_grand}
 \end{equation}
-La longueur de pénétration $\delta$ ne dépend pas de l'épaisseur de
+La longueur de pénétration $\delta$~\eqref{eq:delta_thiele} ne dépend pas de l'épaisseur de
 l'électrode, puisque $\phi$ est proportionnel à $l_e$ : seule une couche
 d'épaisseur de l'ordre de quelques $\delta$, du côté de la phase homogène,
 participe à la réaction, et le facteur d'efficacité tend vers zéro lorsque
@@ -55,7 +56,7 @@ Cette solution joue deux rôles dans la suite.
     \item \textbf{Vérification du code.} Le modèle numérique général doit
     redonner exactement \eqref{eq:ref_CO2}--\eqref{eq:ref_CO} lorsqu'on y
     impose les mêmes hypothèses : espèces neutres, conductivités très grandes
-    et cinétique linéarisée. L'écart entre solution numérique et solution
+    et cinétique de Tafel du premier ordre. L'écart entre solution numérique et solution
     analytique permet de mesurer l'erreur de discrétisation et de vérifier
     l'ordre de convergence du schéma lorsque le maillage est raffiné.
     \item \textbf{Choix du maillage.} Pour $\phi \gg 1$, la réaction est

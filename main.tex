@@ -18,6 +18,7 @@
 \frenchsetup{StandardLists=true}% garde les puces (babel-french mettrait des tirets)
 \frenchsetup{SmallCapsFigTabCaptions=false}
 \addto\captionsfrench{\renewcommand{\tablename}{Tableau}}
+\usepackage[hidelinks]{hyperref} % liens cliquables (table des matières, renvois, citations) sans cadres colorés
 \usepackage{caption}
 \captionsetup{
     font={small,sl},
@@ -94,6 +95,7 @@
 \input{10_Conclusion}
 
 \newpage
+\phantomsection
 \addcontentsline{toc}{section}{Références}
 \bibliographystyle{plain}
 \bibliography{Poreux}

@@ -1,4 +1,4 @@
-% Nomenclature — Passage du 3D au 1D
+% Nomenclature — rapport électrochimie (EC)
 % Préambule : \usepackage{nomencl} et \makenomenclature
 % Document  : \input{nomenclature} puis \printnomenclature
 % Compiler  : makeindex main.nlo -s nomencl.ist -o main.nls
@@ -15,37 +15,49 @@
 \nomenclature[AChom]{$C_i^{\mathrm{hom}}$}{Concentration de l'espèce $i$ dans la phase homogène ($\text{mol m}^{-3}$)}
 \nomenclature[ACi]{$C_i$}{Concentration de l'espèce $i$ ($\text{mol m}^{-3}$)}
 \nomenclature[ACi0]{$C_i^0$}{Concentration initiale de l'espèce $i$ ($\text{mol m}^{-3}$)}
-\nomenclature[ACiref]{$C_i^{\mathrm{ref}}$}{Concentration de l'espèce $i$ à l'état de référence de la cinétique ($\text{mol m}^{-3}$)}
+\nomenclature[ACiref]{$C_i^{\mathrm{ref}}$, $C_{\mathrm{ref},\ell}$}{Concentration de référence de la cinétique, propre à chaque réaction $\ell$ ($\text{mol m}^{-3}$)}
 \nomenclature[ACref]{$C_\text{ref}$}{Concentration de référence pour l'adimensionnement ($\text{mol m}^{-3}$)}
 \nomenclature[Aaj]{$a_j$}{Taille caractéristique de l'espèce $j$ (m)}
-\nomenclature[Adp]{$d_p$}{Diamètre moyen des pores (m)}
 \nomenclature[Ad]{$\vec{d}$}{Vecteur de fermeture pour le potentiel électrique (m)}
-\nomenclature[ADa]{$Da$}{Nombre de Damköhler $= j\,l_e / (F D_i C_\text{ref})$}
+\nomenclature[ADa]{$\mathrm{Da}_i$}{Nombre de Damköhler à l'échelle du pore $= \bar{j}\,\ell_p/(n_eF D_i C_\text{ref})$}
 \nomenclature[ADi]{$D_i$}{Coefficient de diffusion de l'espèce $i$ ($\text{m}^2\text{s}^{-1}$)}
 \nomenclature[ADei]{$\tens{D}^{\mathrm{eff}}_i$}{Tenseur de diffusion effectif de l'espèce $i$ ($\text{m}^2\text{s}^{-1}$)}
 \nomenclature[ADmig]{$\tens{D}^{\mathrm{eff,mig}}_i$}{Tenseur de migration effectif de l'espèce $i$ ($\text{m}^2\text{s}^{-1}$)}
 \nomenclature[ADdisp]{$\tens{D}^{\mathrm{disp}}$}{Tenseur de dispersion hydrodynamique ($\text{m}^2\text{s}^{-1}$)}
 \nomenclature[ADtot]{$\tens{D}^\text{tot}_i$}{Tenseur de diffusion total, diffusion et dispersion ($\text{m}^2\text{s}^{-1}$)}
-\nomenclature[ADref]{$D_\text{ref}$}{Coefficient de diffusion de référence ($\text{m}^2\text{s}^{-1}$)}
 \nomenclature[Ae]{$\vec{e}$}{Vecteur de fermeture pour le potentiel solide (m)}
 \nomenclature[AEeqref]{$E_{\mathrm{eq}}^{\mathrm{ref}}$}{Potentiel d'équilibre évalué pour les concentrations de référence (V)}
-\nomenclature[AE]{$E$}{Potentiel imposé au collecteur de courant (V)}
+\nomenclature[AE]{$E$}{Potentiel imposé au collecteur de courant ; fourni par le semi-conducteur en mode couplé (V)}
+\nomenclature[AFE]{$\mathrm{FE}_{\ce{CO}}$}{Rendement faradique en \ce{CO} (\%)}
 \nomenclature[AF]{$F$}{Constante de Faraday $= 96\,485$ C mol$^{-1}$}
 \nomenclature[Ag]{$g$}{Grandeur physique quelconque définie dans le fluide}
 \nomenclature[AI]{$\tens{I}$}{Tenseur identité}
 \nomenclature[Ais]{$\vec{i}_s$, $\vec{i}_l$}{Vecteurs densité de courant dans le solide et dans le fluide ($\text{A m}^{-2}$)}
-\nomenclature[Aj]{$j$}{Densité de courant interfaciale ($\text{A m}^{-2}$)}
+\nomenclature[Aj]{$j$}{Densité de courant interfaciale faradique, $j>0$ en réduction ($\text{A m}^{-2}$)}
+\nomenclature[Ajbar]{$\bar{j}$}{Densité de courant interfaciale caractéristique ($\text{A m}^{-2}$)}
+\nomenclature[AI0]{$I$}{Densité de courant totale fournie par l'électrode ($\text{A m}^{-2}$)}
+\nomenclature[AH]{$H_{\ce{CO2}}$}{Constante de Henry du \ce{CO2} ($\text{mol m}^{-3}\text{Pa}^{-1}$)}
+\nomenclature[Ah]{$h_k$}{Pas du maillage entre les nœuds $k$ et $k+1$ (m)}
+\nomenclature[Ak0]{$k$, $\Lambda$}{Constante cinétique linéarisée ($\text{S m}^{-3}$) et nombre adimensionnel de la solution de Newman et Tobias}
+\nomenclature[AKs]{$K_s$}{Conductivité de la phase solide, $K_s=\varepsilon_s\sigma^{\mathrm{eff}}$ ($\text{S m}^{-1}$)}
 \nomenclature[Aj0ref]{$j_{0,\mathrm{ref}}$}{Densité de courant d'échange à l'état de référence ($\text{A m}^{-2}$)}
 \nomenclature[Akr]{$k_r(\eta_{\mathrm{ref}})$}{Coefficient cinétique cathodique apparent ($\text{m s}^{-1}$)}
 \nomenclature[Akv]{$k_v$}{Constante de réaction volumique, définie positive pour une espèce consommée, $k_v=-\nu_i a_v^{\mathrm{cat}}k_r(\eta_{\mathrm{ref}})$ ($\text{s}^{-1}$)}
 %\nomenclature[AL]{$L$}{Longueur caractéristique macroscopique (m)}
-\nomenclature[Ale]{$l_e$}{Épaisseur de l'électrode (m)}
+\nomenclature[Ale]{$l_e$}{Épaisseur de l'électrode, $l_e = L_b - L_m$ (m)}
+\nomenclature[ALm]{$L_m$, $L_b$}{Positions du collecteur et de l'interface avec la phase homogène (m)}
+\nomenclature[AM]{$M$}{Nombre de nœuds du maillage}
+\nomenclature[AN]{$N$}{Nombre d'espèces transportées}
 \nomenclature[Alp]{$\ell_p$}{Longueur caractéristique à l'échelle du pore (m)}
 \nomenclature[Ana]{$\vec{n}$}{Vecteur normal unitaire (pointant du fluide vers le solide)}
 \nomenclature[Anb]{$\vec{n}_s$}{Vecteur normal unitaire sortant de la phase solide ; $\vec{n}_s = -\vec{n}$}
 \nomenclature[Ane]{$n_e$}{Nombre d'électrons échangés lors de la réaction}
 \nomenclature[ANi]{$\vec{N}_i$}{Vecteur flux molaire de l'espèce $i$ ($\text{mol m}^{-2}\text{s}^{-1}$)}
-\nomenclature[APe]{$Pe$}{Nombre de Péclet $= \|\vec{v}\|\,l_e/D_\text{ref}$}
+\nomenclature[APe]{$\mathrm{Pe}_i$}{Nombre de Péclet de l'espèce $i$ $= \|\vec{v}\|\,l_e/D_i$}
+\nomenclature[APem]{$\mathrm{Pe}_{i,k+1/2}$}{Nombre de Péclet de maille (migration / diffusion)}
+\nomenclature[Aq]{$q$}{Espèce chargée, absente des réactions, dont le bilan est remplacé par l'électroneutralité}
+\nomenclature[Ar0]{$r_0$}{Taille du volume de prise de moyenne (m)}
+\nomenclature[ARel]{$R_{\mathrm{el}}$}{Résistance de l'électrode dans la solution de Newman et Tobias ($\Omega\,\text{m}^2$)}
 \nomenclature[ANA]{$N_\mathrm{A}$}{Constante d'Avogadro ($\text{mol}^{-1}$)}
 \nomenclature[ARc]{$R_c$}{Résistance de contact surfacique ($\Omega\,\text{m}^2$)}
 \nomenclature[AR]{$R$}{Constante des gaz parfaits $= 8{,}314$ J mol$^{-1}$ K$^{-1}$}
@@ -56,7 +68,8 @@
 \nomenclature[AVl]{$V_l$}{Volume occupé par le fluide ($\text{m}^3$)}
 \nomenclature[AVs]{$V_s$}{Volume occupé par le solide ($\text{m}^3$)}
 \nomenclature[Au]{$\vec{u}$}{Vecteur unitaire porté par la vitesse $= \vec{v}/\|\vec{v}\|$}
-\nomenclature[Azi]{$z_i$}{Valence de l'espèce $i$}
+\nomenclature[Au0]{$u$}{Vitesse superficielle normale à l'électrode $=\varepsilon_l\avg{v_z}^l$ ($\text{m s}^{-1}$)}
+\nomenclature[Azi]{$z_i$}{Nombre de charge de l'espèce $i$}
 \nomenclature[Az]{$z$}{Coordonnée normale à l'électrode, du collecteur ($z = L_m$) vers la phase homogène ($z = L_b$) (m)}
 \nomenclature[ANr]{$N_r$}{Nombre de réactions électrochimiques, indicées par $\ell$}
 
@@ -64,16 +77,19 @@
 % LETTRES GRECQUES
 % ------------------------------------------------------------
 \nomenclature[Baa]{$\alpha_a,\, \alpha_c$}{Coefficients de transfert anodique et cathodique}
-\nomenclature[Bdelta]{$\bar{\delta}$}{Longueur de Debye adimensionnée $= \lambda_0/\ell_p$}
+\nomenclature[Bdelta]{$\bar{\delta}$}{Longueur de Debye adimensionnée $= \lambda_D/\ell_p$}
+\nomenclature[Bdeltap]{$\delta$}{Longueur de pénétration de la réaction $= l_e/\phi$ (m)}
+\nomenclature[BdeltaN]{$\delta_N$}{Épaisseur de la couche de diffusion devant l'électrode (m)}
 \nomenclature[Bepsl]{$\varepsilon_l$}{Porosité du milieu $= V_l/V$}
 \nomenclature[Bepss]{$\varepsilon_s$}{Fraction volumique du solide $= V_s/V$}
 \nomenclature[Bepse]{$\tens{\varepsilon}^{\mathrm{eff}}$}{Tenseur de permittivité effective du milieu poreux}
 \nomenclature[Bepsr]{$\varepsilon_r$}{Permittivité relative du fluide}
 \nomenclature[Beps0]{$\varepsilon_0$}{Permittivité du vide $= 8{,}854\times10^{-12}$ F m$^{-1}$}
-\nomenclature[BetaE]{$\eta_E$}{Facteur d'efficacité}
+\nomenclature[BetaE]{$\eta_E$}{Facteur d'efficacité de l'électrode, $\eta_E=\tanh(\phi)/\phi$ (à ne pas confondre avec la surtension $\eta_{\mathrm{ref}}$)}
 \nomenclature[Betaref]{$\eta_{\mathrm{ref}}$}{Surtension définie par rapport au potentiel d'équilibre de référence, $\eta_{\mathrm{ref}}=\varphi_s-\varphi_l-E_{\mathrm{eq}}^{\mathrm{ref}}$ (V)}
-\nomenclature[Blambda]{$\lambda_0$}{Longueur de Debye (m)}
-\nomenclature[Bnu]{$\nu_i$}{Coefficient stœchiométrique de l'espèce $i$}
+\nomenclature[Bkappa]{$\kappa$}{Conductivité ionique effective de l'électrolyte ($\text{S m}^{-1}$)}
+\nomenclature[Blambda]{$\lambda_D$}{Longueur de Debye (m)}
+\nomenclature[Bnu]{$\nu_i$}{Coefficient stœchiométrique de l'espèce $i$ dans la réduction ($>0$ produite, $<0$ consommée)}
 \nomenclature[Bgamma]{$\gamma^c_{\ell,i},\, \gamma^a_{\ell,i}$}{Ordres de la réaction $\ell$ par rapport à l'espèce $i$, branches cathodique et anodique}
 \nomenclature[Bphi]{$\phi$}{Module de Thiele}
 %\nomenclature[Bphimacro]{$\varphi_\text{macro}$}{Module de Thiele macroscopique}
@@ -85,6 +101,8 @@
 \nomenclature[Bsigmaq]{$\sigma_q$}{Densité de charge surfacique portée par le solide à l'interface ($\text{C m}^{-2}$)}
 \nomenclature[Btau]{$\tau$}{Tortuosité}
 \nomenclature[Btheta]{$\theta$}{Fraction catalytiquement active de l'interface $= a_v^{\mathrm{cat}}/a_v$}
+\nomenclature[Bomega]{$\omega_k$}{Volume de contrôle (longueur en 1D) associé au nœud $k$ (m)}
+\nomenclature[Bzeta]{$\zeta$}{Coordonnée adimensionnée $=(z-L_m)/l_e \in [0,1]$}
 
 
 % ------------------------------------------------------------
