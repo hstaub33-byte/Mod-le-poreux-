@@ -1,8 +1,9 @@
-﻿\section{Solution analytique et facteur d'efficacité du module de Thiele}
-sec:thiele
+﻿% !TEX root = main.tex
+\section{Solution analytique et facteur d'efficacité du module de Thiele}
+\label{sec:thiele}
 
-L'équation de diffusion--réaction~\eqref{eq:diff_react_1D} obtenue
-précédemment admet une solution analytique. Celle-ci fournit explicitement
+L'équation de diffusion--réaction~\eqref{eq:diff_react_1D} obtenue à la
+section~\ref{sec:simplifications} admet une solution analytique. Celle-ci fournit explicitement
 le profil de concentration dans l'électrode et permet d'analyser directement
 la compétition entre diffusion et réaction~\cite{wanPotentialDependentThiele}.
 
@@ -12,18 +13,15 @@ la compétition entre diffusion et réaction~\cite{wanPotentialDependentThiele}.
 
 \subsection{Solution analytique}
 
-On considère l'équation adimensionnée du réactif ($i = \ce{CO2}$), en prenant
-comme état de référence celui de la phase homogène,
-$C_i^{\mathrm{ref}} = C_i^{\mathrm{hom}}$ :
+On considère l'équation adimensionnée~\eqref{eq:diff_react_1D} du réactif
+($i = \ce{CO2}$), la concentration étant rapportée à sa valeur dans la phase
+homogène, $\avg{C_i}^{l,*} = \avg{C_i}^l/C_i^{\mathrm{hom}}$ :
 \begin{equation}
 \frac{d^2\left\langle C_i \right\rangle^{l,*}}{d\zeta^{2}}
 =
 \phi^2 \left\langle C_i \right\rangle^{l,*}.
 \end{equation}
-où les conditions aux limites sont :
-\begin{itemize}
-    \item flux nul au fond de l'électrode :
-\end{itemize}
+Les conditions aux limites expriment un flux nul au collecteur,
 \begin{equation}
 \left.
 \frac{d\left\langle C_i \right\rangle^{l,*}}{d\zeta}
@@ -31,13 +29,10 @@ où les conditions aux limites sont :
 =
 0,
 \end{equation}
-
-\begin{itemize}
-    \item concentration imposée à l'interface avec la phase homogène :
-\end{itemize}
+et la concentration imposée à l'interface avec la phase homogène,
 \begin{equation}
 \left\langle C_i \right\rangle^{l,*}(1)
-=1
+=1 .
 \end{equation}
 
 La résolution du problème conduit à :
@@ -51,6 +46,7 @@ La résolution du problème conduit à :
 \cosh(\phi)
 }
 }
+\label{eq:profil_thiele}
 \end{equation}
 %--------------------------------------------------------------------------------------------------------------
 %-------------------------Démonstration de la solution analytique -------------------------------------------------------
@@ -58,7 +54,8 @@ La résolution du problème conduit à :
 
 \subsection{Démonstration de la solution analytique}
 
-On cherche une solution de la forme $\left\langle C_i \right\rangle^{l,*} = e^{r\zeta}$, ce qui donne :
+L'équation étant linéaire à coefficients constants, on cherche une solution
+de la forme $\left\langle C_i \right\rangle^{l,*} = e^{r\zeta}$, ce qui donne :
 \begin{equation*}
 r^2 e^{r\zeta} = \phi^2 e^{r\zeta} \quad \Rightarrow \quad r^2 = \phi^2 \quad \Rightarrow \quad r = \pm\phi
 \end{equation*}
@@ -77,9 +74,7 @@ K_3\cosh(\phi\zeta)
 K_4\sinh(\phi\zeta)
 \end{equation*}
 
-\paragraph{D'après les conditions limites :}
-
-La condition de flux nul au fond de l'électrode,
+La condition de flux nul au collecteur,
 \begin{equation*}
 \left.
 \frac{d\left\langle C_i \right\rangle^{l,*}}{d\zeta}
@@ -124,9 +119,9 @@ d'efficacité associé au module de Thiele.
 \subsection{Facteur d'efficacité}
 
 Le facteur d'efficacité est défini comme le rapport entre la vitesse de
-réaction réelle et la vitesse de réaction qui serait obtenue si la
-concentration était uniforme et égale à $C_i^{\text{ref}}$ dans toute
-l'électrode~\cite{wanPotentialDependentThiele} :
+réaction moyenne dans l'électrode et celle qui serait obtenue si la
+concentration était uniforme et égale à sa valeur à l'interface,
+$C_i^{\mathrm{hom}}$, dans toute l'électrode~\cite{wanPotentialDependentThiele} :
 \begin{equation}
 \eta_E = \frac{\dot{r}_{\text{réel}}}{\dot{r}_{\text{idéal}}} .
 \end{equation}
@@ -140,32 +135,73 @@ espèce consommée :
     k_r(\eta_{\mathrm{ref}}).
     \label{eq:kv}
 \end{equation}
+Elle s'exprime en s$^{-1}$, et le module de Thiele s'écrit simplement
+$\phi^2 = k_v\,l_e^2/(\varepsilon_l D_i^{\mathrm{eff}})$ : c'est le rapport
+entre le temps caractéristique de diffusion dans l'épaisseur et le temps
+caractéristique de réaction.
 
-La vitesse réelle de réaction est obtenue en moyennant la vitesse locale
+La vitesse moyenne de réaction est obtenue en moyennant la vitesse locale
 $k_v \avg{C_i}^{l}$ sur l'électrode, en variable adimensionnée $\zeta$ :
 \begin{equation}
 \dot{r}_{\text{réel}}
 = \int_{0}^{1} k_v \avg{C_i}^{l}(\zeta)\, d\zeta
-= k_v C_i^{\text{ref}} \int_{0}^{1}
+= k_v C_i^{\mathrm{hom}} \int_{0}^{1}
 \frac{\cosh(\phi\zeta)}{\cosh(\phi)}\, d\zeta
-= k_v C_i^{\text{ref}}\,\frac{\tanh(\phi)}{\phi} ,
+= k_v C_i^{\mathrm{hom}}\,\frac{\tanh(\phi)}{\phi} ,
 \end{equation}
-où l'on a utilisé $\avg{C_i}^{l} = C_i^{\text{ref}}\avg{C_i}^{l,*}$.
+où l'on a utilisé $\avg{C_i}^{l} = C_i^{\mathrm{hom}}\avg{C_i}^{l,*}$.
 
 Dans le cas idéal, la concentration est uniforme dans toute l'électrode,
-$\avg{C_i}^{l} = C_i^{\text{ref}}$, d'où :
+$\avg{C_i}^{l} = C_i^{\mathrm{hom}}$, d'où :
 \begin{equation}
 \dot{r}_{\text{idéal}}
-= \int_{0}^{1} k_v C_i^{\text{ref}}\, d\zeta
-= k_v C_i^{\text{ref}} .
+= \int_{0}^{1} k_v C_i^{\mathrm{hom}}\, d\zeta
+= k_v C_i^{\mathrm{hom}} .
 \end{equation}
 
-Le facteur d'efficacité vaut donc, après simplification de $k_v C_i^{\text{ref}}$
+Le facteur d'efficacité vaut donc, après simplification de $k_v C_i^{\mathrm{hom}}$
 entre le numérateur et le dénominateur :
 \begin{equation}
 \boxed{\;\eta_E = \frac{\tanh(\phi)}{\phi}\;}
+\label{eq:efficacite}
 \end{equation}
 
-Ce cadre réduit, purement diffusif et fondé sur une cinétique linéarisée à
-surtension uniforme, est maintenant appliqué au couple \ce{CO2}/\ce{CO}, qui
+\paragraph{Densité de courant.} La densité de courant totale fournie par
+l'électrode s'obtient en intégrant la densité de courant volumique
+$a_v^{\mathrm{cat}}\avg{j}^{sf}$ sur l'épaisseur :
+\begin{equation}
+I = \int_{L_m}^{L_b} a_v^{\mathrm{cat}}\avg{j}^{sf}\,dz
+= n_eF\,a_v^{\mathrm{cat}}k_r(\eta_{\mathrm{ref}})\,
+C_{\mathrm{CO_2}}^{\mathrm{hom}}\,l_e\,\eta_E .
+\label{eq:I_thiele}
+\end{equation}
+Le facteur d'efficacité est donc la fraction du courant maximal,
+obtenu sans limitation par le transport, que l'électrode fournit réellement.
+
+\paragraph{Régimes limites.}
+\begin{itemize}
+    \item $\phi \ll 1$ : $\tanh(\phi) \simeq \phi$, d'où $\eta_E \simeq 1$.
+    La concentration reste proche de $C_i^{\mathrm{hom}}$ dans toute
+    l'électrode, et tout le catalyseur travaille. Le courant~\eqref{eq:I_thiele}
+    est alors proportionnel à l'épaisseur.
+    \item $\phi \gg 1$ : $\tanh(\phi) \simeq 1$, d'où $\eta_E \simeq 1/\phi$.
+    D'après~\eqref{eq:profil_thiele}, la concentration décroît alors
+    exponentiellement depuis l'interface, $\avg{C_i}^{l,*} \simeq
+    e^{-\phi(1-\zeta)}$, sur une épaisseur de réaction
+    \begin{equation}
+    \delta = \frac{l_e}{\phi}
+    = \sqrt{\frac{\varepsilon_l D_i^{\mathrm{eff}}}{k_v}} .
+    \label{eq:delta_thiele}
+    \end{equation}
+    Le courant~\eqref{eq:I_thiele} vaut
+    $n_eF\,a_v^{\mathrm{cat}}k_r\,C_{\mathrm{CO_2}}^{\mathrm{hom}}\,\delta$ : il ne
+    dépend plus de l'épaisseur, et augmenter $l_e$ au-delà de quelques $\delta$
+    n'apporte rien.
+\end{itemize}
+C'est cette épaisseur $\delta$ qui doit rester grande devant la longueur de
+pénétration à l'échelle du pore pour que l'homogénéisation de la loi de
+Butler--Volmer soit valable (section~\ref{sec:homogeneisation}).
+
+Ce cadre réduit, purement diffusif et fondé sur une cinétique du premier
+ordre à surtension uniforme, est maintenant appliqué au couple \ce{CO2}/\ce{CO}, qui
 constitue le premier cas test des simulations.

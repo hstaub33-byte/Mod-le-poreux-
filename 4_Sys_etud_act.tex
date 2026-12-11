@@ -1,7 +1,9 @@
-﻿% ============================================================
+﻿% !TEX root = main.tex
 \section{Modèle homogénéisé et hypothèses de réduction}
+\label{sec:reduction}
 
-On part du modèle homogénéisé général établi précédemment afin
+On part du modèle homogénéisé général établi à la
+section~\ref{sec:homogeneisation} afin
 d'identifier les hypothèses simplificatrices qui conduisent à
 des modèles réduits. L'objectif n'est pas uniquement d'obtenir
 une formulation plus simple, mais aussi de disposer d'un cadre
@@ -13,6 +15,7 @@ On étudie donc l'effet de différentes hypothèses simplificatrices
 appliquées successivement à ce système.
 
 \subsection{Projection du modèle sur la direction normale à l'électrode}
+\label{sec:projection}
 
 Le modèle homogénéisé~\eqref{eq:sys1}--\eqref{eq:sys3} est écrit en
 trois dimensions. On le ramène à un problème unidimensionnel selon la
@@ -114,6 +117,7 @@ appliquées les hypothèses de réduction suivantes. Pour la configuration
 étudiée, on y prend $u = 0$.
 
 \subsection{Simplifications du système}
+\label{sec:simplifications}
 
 On applique successivement les hypothèses suivantes :
 
@@ -125,7 +129,8 @@ c'est-à-dire que les concentrations ne varient plus dans le temps :
 \frac{\partial \avg{C_i}^l}{\partial t} = 0
 \end{equation}
 
-L'équation~\eqref{eq:proj_bilan} se réduit alors à :
+Avec $u = 0$ et le flux~\eqref{eq:proj_flux}, l'équation~\eqref{eq:proj_bilan}
+se réduit alors à :
 
 \begin{equation}
      \frac{d}{dz}\left( D^{\mathrm{tot}}_i \frac{d\avg{C_i}^l}{dz}
@@ -157,17 +162,19 @@ L'équation de bilan, en régime stationnaire, se réduit alors à :
 \paragraph{3. Pas de migration :}
 On suppose que le terme migratoire est négligeable devant le terme
 diffusif, ce qui revient à négliger l'effet du champ électrique sur
-le transport des espèces. Le transport est alors gouverné uniquement
-par la diffusion et la réaction :
+le transport des espèces. Pour les espèces neutres comme le \ce{CO2} et le
+\ce{CO}, $z_i = 0$ et le terme migratoire est nul par construction :
+l'hypothèse ne porte donc que sur les ions. Elle est raisonnable lorsque
+l'électrolyte support est en excès : il assure la conduction ionique avec un
+champ électrique faible, et les ions minoritaires sont alors transportés
+essentiellement par diffusion. Le transport est gouverné uniquement par la
+diffusion et la réaction :
 
 \begin{equation}
      \frac{d}{dz}\left( \varepsilon_l D^{\mathrm{eff}}_i \frac{d\avg{C_i}^l}{dz} \right)
      = -a_v^{\mathrm{cat}} \avg{R_i}^{sf}
 \label{eq:diff_reaction}
 \end{equation}
-
-Pour les espèces neutres comme le \ce{CO2} et le \ce{CO}, $z_i = 0$ et le terme
-migratoire est nul par construction.
 
 \paragraph{4. Potentiels uniformes :}
 Lorsque les chutes de potentiel dans la phase solide et dans l'électrolyte
@@ -181,14 +188,29 @@ sont négligeables, les deux potentiels peuvent être considérés comme uniform
 
 Cette hypothèse correspond à des conductivités effectives suffisamment grandes :
 le courant reste fini alors que le gradient de potentiel devient négligeable.
-La loi d'Ohm homogénéisée n'est alors plus résolue, et les potentiels deviennent
-des paramètres uniformes du problème. Comme $E_{\mathrm{eq}}^{\mathrm{ref}}$ est
-constant, la surtension $\eta_{\mathrm{ref}}$ est elle aussi uniforme.
+Concrètement, la chute ohmique dans l'épaisseur doit rester petite devant
+l'échelle de potentiel de la cinétique. Pour une densité de courant totale $I$,
+la chute dans le solide est de l'ordre de $I\,l_e/(\varepsilon_s\sigma^{\mathrm{eff}})$,
+et on demande
+\begin{equation}
+\frac{I\,l_e}{\varepsilon_s\,\sigma^{\mathrm{eff}}} \ll \frac{RT}{\alpha_c F},
+\label{eq:critere_ohm}
+\end{equation}
+avec un critère analogue pour l'électrolyte, en remplaçant
+$\varepsilon_s\sigma^{\mathrm{eff}}$ par la conductivité ionique effective.
+La loi d'Ohm homogénéisée n'est alors plus résolue, et les potentiels prennent
+leurs valeurs aux frontières : $\avg{\varphi_s}^s = E$ et
+$\avg{\varphi_l}^l = \varphi_l^{\mathrm{hom}}$. Comme
+$E_{\mathrm{eq}}^{\mathrm{ref}}$ est constant, la surtension est elle aussi
+uniforme :
+\begin{equation}
+\eta_{\mathrm{ref}} = E - \varphi_l^{\mathrm{hom}} - E_{\mathrm{eq}}^{\mathrm{ref}} .
+\end{equation}
 
 \paragraph{5. Cinétique du premier ordre et module de Thiele :}
 
-On considère un régime fortement cathodique, correspondant à la limite
-de Tafel cathodique. Dans ce régime, la branche anodique associée à
+On considère une réaction du premier ordre en \ce{CO2} et un régime fortement
+cathodique, correspondant à la limite de Tafel cathodique. Dans ce régime, la branche anodique associée à
 l'oxydation du \ce{CO} est supposée négligeable devant la branche
 cathodique associée à la réduction du \ce{CO2}. La loi de
 Butler--Volmer~\eqref{eq:BV} se réduit alors à :
@@ -204,9 +226,11 @@ j_{0,\mathrm{ref}}
 \right).
 \end{equation}
 
-Afin d'obtenir un modèle homogénéisé fermé, on suppose que la
-concentration interfaciale en \ce{CO2} peut être approchée par sa
-concentration moyenne intrinsèque dans la phase liquide :
+Comme établi lors de l'homogénéisation de la loi de Butler--Volmer
+(équation~\eqref{eq:j_homo}, valable lorsque la longueur de pénétration
+vérifie $\ell_p \ll \delta$), la concentration interfaciale en \ce{CO2}
+est approchée par sa concentration moyenne intrinsèque dans la phase
+liquide :
 
 \begin{equation}
 C_{\mathrm{CO_2}}
@@ -271,13 +295,13 @@ k_r(\eta_{\mathrm{ref}})
 \end{equation}
 
 On adimensionne alors l'équation~\eqref{eq:diff_reaction} appliquée au
-\ce{CO2} en posant
+\ce{CO2} par sa valeur imposée à l'interface avec la phase homogène, en posant
 
 \[
 \avg{C_{\mathrm{CO_2}}}^{l,*}
 =
 \frac{\avg{C_{\mathrm{CO_2}}}^l}
-     {C_{\mathrm{CO_2}}^{\mathrm{ref}}},
+     {C_{\mathrm{CO_2}}^{\mathrm{hom}}},
 \qquad
 \zeta = \frac{z - L_m}{l_e} \in [0,\,1],
 \]
@@ -304,6 +328,13 @@ D_{\mathrm{CO_2}}^{\mathrm{eff}}
 \label{eq:diff_react_1D}
 \end{equation}
 
+Les conditions limites deviennent
+$d\avg{C_{\mathrm{CO_2}}}^{l,*}/d\zeta = 0$ en $\zeta = 0$ (flux nul au
+collecteur) et $\avg{C_{\mathrm{CO_2}}}^{l,*} = 1$ en $\zeta = 1$. La
+concentration de référence $C_{\mathrm{CO_2}}^{\mathrm{ref}}$ n'intervient que
+dans $k_r$ : l'équation étant linéaire, le choix de l'échelle de
+concentration ne modifie pas le module de Thiele.
+
 On définit ainsi le module de Thiele :
 
 \begin{equation}
@@ -327,14 +358,22 @@ Cette expression est positive et sans dimension.
     \item $\phi \ll 1$ : la diffusion est rapide devant la réaction,
     la concentration est uniforme dans l'électrode.
     \item $\phi \gg 1$ : la réaction est rapide devant la diffusion,
-    la concentration chute rapidement près de l'interface avec la phase homogène.
+    la réaction se concentre dans une couche d'épaisseur
+    $\delta = l_e/\phi$ près de l'interface avec la phase homogène, et
+    le fond de l'électrode est peu utilisé.
 \end{itemize}
 
 La solution analytique de cette équation ainsi que le facteur d'efficacité
-associé sont présentés dans la section suivante.
+associé sont présentés à la section~\ref{sec:thiele}.
 
 \bigskip
-Les différentes hypothèses introduites permettent de relier le système homogénéisé général à des modèles réduits
-plus simples~\cite{dao3SimplificationOrder2012, schmidtUnderstandingDeviationsSpatially2021}. En particulier, le
- modèle classique fondé sur le module de Thiele apparaît comme un cas limite du formalisme obtenu par homogénéisation,
-  lorsque seuls les phénomènes de diffusion et de réaction sont conservés.
+Les différentes hypothèses introduites permettent de relier le système
+homogénéisé général à des modèles réduits plus
+simples~\cite{dao3SimplificationOrder2012, schmidtUnderstandingDeviationsSpatially2021}.
+En particulier, le modèle classique fondé sur le module de Thiele apparaît
+comme un cas limite du formalisme obtenu par homogénéisation, lorsque seuls
+les phénomènes de diffusion et de réaction sont conservés. Le code présenté à
+la section~\ref{sec:modelisation} résout au contraire le système
+unidimensionnel~\eqref{eq:proj_flux}--\eqref{eq:proj_ohm} sans les
+hypothèses 2 à 5 ; le modèle de Thiele sert alors à l'initialiser et à le
+valider dans la limite où ces hypothèses sont vérifiées.
