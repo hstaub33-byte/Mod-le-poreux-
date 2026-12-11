@@ -1,5 +1,6 @@
-% !TEX root = main.tex
-\section*{Modélisation}
+﻿% !TEX root = main.tex
+\section{Modélisation}
+\label{sec:modelisation}
 
 Cette partie décrit la résolution du modèle homogénéisé unidimensionnel. On
 présente d'abord deux solutions analytiques obtenues dans des cas réduits,
@@ -9,9 +10,9 @@ où seule la conduction la limite. On détaille ensuite la discrétisation du
 modèle 1D général, puis la résolution du système non linéaire obtenu.
 
 % ============================================================
-\subsection*{Solutions analytiques de référence}
+\subsection{Solutions analytiques de référence}
 
-\subsubsection*{Cas diffusion--réaction : solution de Thiele}
+\subsubsection{Cas diffusion--réaction : solution de Thiele}
 
 Dans le cas réduit étudié précédemment (régime stationnaire, transport
 purement diffusif, potentiels uniformes et cinétique du premier ordre), le
@@ -63,13 +64,13 @@ Cette solution joue deux rôles dans la suite.
     résoudre cette couche, ce qui justifie un raffinement près de $z = L_b$.
 \end{itemize}
 
-\subsubsection*{Cas conduction : solution de Newman et Tobias}
+\subsubsection{Cas conduction : solution de Newman et Tobias}
 
 La solution de Thiele suppose les potentiels uniformes : elle ne dit rien de
 la conduction dans le solide et dans l'électrolyte. Le cas réduit inverse,
 où les concentrations sont uniformes et où seules les résistances des deux
 phases limitent la réaction, admet lui aussi une solution analytique,
-établie par Newman et Tobias~\cite{newman1962}. On la déduit ici du modèle
+établie par Newman et Tobias~\cite{newmanTheoreticalAnalysisCurrent1962}. On la déduit ici du modèle
 1D~\eqref{eq:flux1D}--\eqref{eq:charge1D} en deux hypothèses.
 
 \paragraph{Hypothèse 1 : concentrations uniformes.} Si la diffusion est très
@@ -198,9 +199,9 @@ constante $k$ modifiée. En revanche, si $C_{\ce{CO}}^{\mathrm{hom}} = 0$, il
 n'existe pas d'équilibre et la linéarisation n'est pas possible.
 
 % ============================================================
-\subsection*{Discrétisation du modèle 1D}
+\subsection{Discrétisation du modèle 1D}
 
-\subsubsection*{Système à discrétiser}
+\subsubsection{Système à discrétiser}
 
 On discrétise le système unidimensionnel~\eqref{eq:proj_flux}--\eqref{eq:proj_ohm}
 obtenu par projection sur la direction normale à l'électrode, sur
@@ -267,7 +268,7 @@ $N+2$ inconnues, les $N$ concentrations, $\varphi_l$ et $\varphi_s$, et
 $N+2$ équations : $N-1$ bilans d'espèces, l'électroneutralité, la
 conservation du courant ionique et la loi d'Ohm.
 
-\subsubsection*{Maillage et volumes finis}
+\subsubsection{Maillage et volumes finis}
 
 On utilise une méthode des volumes finis, qui écrit les bilans sur des
 volumes de contrôle et conserve donc exactement la matière et la charge au
@@ -304,7 +305,7 @@ l'espèce $i$ à travers la face située au milieu de l'intervalle
 $[z_k, z_{k+1}]$, c'est-à-dire la face droite du volume de contrôle du
 nœud $k$ ; $N_{i,k-1/2}$ est le flux à travers sa face gauche.
 
-\subsubsection*{Bilans discrets}
+\subsubsection{Bilans discrets}
 
 On intègre chaque équation sur le volume de contrôle du nœud $k$. Pour
 l'espèce $i$, la variation de la quantité contenue dans le volume est égale
@@ -397,7 +398,7 @@ potentiel entre les deux nœuds voisins :
 \label{eq:ohm_discret}
 \end{equation}
 
-\subsubsection*{Flux aux faces : différences centrées}
+\subsubsection{Flux aux faces : différences centrées}
 
 Il reste à exprimer le flux $N_{i,k+1/2}$ à la face entre les nœuds $k$ et
 $k+1$. On utilise des différences centrées : les dérivées sont remplacées par
@@ -438,7 +439,7 @@ Pour fixer les ordres de grandeur, cette condition impose une chute de
 potentiel inférieure à environ $2RT/F \approx 50$~mV entre deux nœuds, ce qui
 est en général largement vérifié dans l'électrolyte.
 
-\subsubsection*{Option : schéma de Scharfetter--Gummel}
+\subsubsection{Option : schéma de Scharfetter--Gummel}
 
 Lorsque la migration devient importante, il est plus
 efficace de changer de schéma que de raffiner fortement le maillage. Le
@@ -501,7 +502,7 @@ la diffusion domine, et Scharfetter--Gummel reste valable sans condition sur
 $|\mathrm{Pe}_{i,k+1/2}|$. Il est en revanche plus coûteux à dériver pour la jacobienne, en raison
 de la fonction de Bernoulli.
 
-\subsubsection*{Conditions limites discrètes}
+\subsubsection{Conditions limites discrètes}
 
 Les conditions limites s'intègrent dans les volumes de contrôle des deux
 nœuds de bord, qui sont des demi-volumes : la face externe de chacun d'eux
@@ -544,7 +545,7 @@ le flux de la face gauche :
 où $j_{M-1}$ est évaluée avec les valeurs imposées $C_i^{\mathrm{hom}}$ et
 $\varphi_l^{\mathrm{hom}}$.
 
-\subsubsection*{Système non linéaire}
+\subsubsection{Système non linéaire}
 
 En rassemblant les inconnues de tous les nœuds dans un vecteur $U$, les
 équations~\eqref{eq:bilan_discret}, \eqref{eq:charge_discret},
@@ -565,7 +566,7 @@ que le nœud $k$ et ses deux voisins, cette matrice est tridiagonale par blocs,
 chaque bloc étant de taille $(N+2)\times(N+2)$.
 
 % ============================================================
-\subsection*{Déroulement du calcul}
+\subsection{Déroulement du calcul}
 
 Le calcul stationnaire se déroule en deux temps
 (figure~\ref{fig:logigramme_newton}). Une phase de préparation lit les
@@ -580,7 +581,7 @@ est atteint. Les sections suivantes détaillent chacune de ces étapes.
 \input{figures/logigramme_newton}
 
 % ============================================================
-\subsection*{Construction de la jacobienne}
+\subsection{Construction de la jacobienne}
 
 \paragraph{Ordre des inconnues.} Les inconnues sont rangées nœud par nœud :
 au nœud $k$ se suivent les $N$ concentrations $C_{0,k}, \dots, C_{N-1,k}$,
@@ -710,7 +711,7 @@ où $u$ désigne l'inconnue concernée. Sa seule dérivée non nulle vaut $1$, s
 la diagonale.
 
 % ============================================================
-\subsection*{Résolution par la méthode de Newton}
+\subsection{Résolution par la méthode de Newton}
 
 À partir d'une estimation $U^{(m)}$ de la solution, la méthode de Newton
 linéarise le système autour de cette estimation et calcule une correction
@@ -766,7 +767,7 @@ devant la précision machine sur les plus fortes concentrations du problème,
 de l'ordre de $10^{-16}\max_i C_i$.
 
 % ============================================================
-\subsection*{Initialisation par la solution de Thiele}
+\subsection{Initialisation par la solution de Thiele}
 
 La méthode de Newton ne converge que si l'estimation initiale est
 suffisamment proche de la solution. On utilise pour cela la solution
@@ -808,7 +809,7 @@ faible et l'augmente progressivement en réutilisant chaque solution comme
 point de départ de la suivante, n'est pas encore implémentée.
 
 % ============================================================
-\subsection*{Implémentation}
+\subsection{Implémentation}
 
 Le modèle 1D est programmé en C99 dans le dossier \texttt{EC/} du code commun
 au semi-conducteur et à l'électrochimie. Le mode de calcul est choisi dans
@@ -887,7 +888,7 @@ suffixées \texttt{\_ref}).
 \texttt{simulateur}, lancé par \texttt{./simulateur [choix.ini]}.
 
 % ============================================================
-\subsection*{Vérification du code}
+\subsection{Vérification du code}
 
 Le code est vérifié sur deux cas tests, chacun construit pour que les
 hypothèses de l'une des deux solutions de référence soient presque
@@ -900,7 +901,7 @@ fichier de données change. Certaines valeurs sont volontairement non
 physiques : elles sont choisies pour satisfaire les hypothèses des solutions
 analytiques.
 
-\subsubsection*{Cas test de Thiele}
+\subsubsection{Cas test de Thiele}
 
 \paragraph{Cas test.} Le premier cas est choisi pour que les
 hypothèses du modèle de Thiele soient presque vérifiées. L'électrode a une
@@ -1072,7 +1073,7 @@ limite~\eqref{eq:ref_phi_grand} (tirets).}
 \label{fig:efficacite_faible}
 \end{figure}
 
-\subsubsection*{Cas test de Newman et Tobias}
+\subsubsection{Cas test de Newman et Tobias}
 
 \paragraph{Cas test.} Le second cas est choisi pour que les hypothèses de la
 solution~\eqref{eq:ref_NT} soient presque vérifiées. L'électrode a toujours
@@ -1175,7 +1176,7 @@ maillage, pour une tension imposée de $-0{,}1$~mV.}
 \label{tab:convergence_NT}
 \end{table}
 
-\subsubsection*{Bilan de la vérification}
+\subsubsection{Bilan de la vérification}
 
 Les deux solutions de référence sont retrouvées, y compris dans le régime
 où le facteur d'efficacité tend vers zéro, avec des écarts que l'on
@@ -1212,7 +1213,7 @@ Ordre du schéma & 2 & 2 \\
 \end{table}
 
 % ============================================================
-\subsection*{Résultats}
+\subsection{Résultats}
 
 La figure~\ref{fig:profils_thiele} présente la solution du cas test. Le
 \ce{CO2}, apporté par la phase homogène en $z = L_b$, est consommé à mesure

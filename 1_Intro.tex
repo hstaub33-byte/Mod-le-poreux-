@@ -1,0 +1,78 @@
+\section*{Introduction}
+\addcontentsline{toc}{section}{Introduction}
+
+\paragraph{Contexte.} La réduction électrochimique du \ce{CO2} en monoxyde de
+carbone permet de valoriser le \ce{CO2} en un intermédiaire de synthèse, à
+partir d'électricité, idéalement d'origine solaire. Parmi les catalyseurs
+possibles, les catalyseurs moléculaires offrent une sélectivité élevée pour
+le \ce{CO} et un mécanisme que l'on peut ajuster par la chimie de
+coordination~\cite{saveantMolecularCatalysisElectrochemical2008,
+costentinCatalysisElectrochemicalReduction2013,boutin<3MolecularCatalysis2020}.
+Greffés sur une électrode poreuse en fibres de carbone, ils disposent d'une
+grande surface active par unité de volume. Cette surface n'est toutefois
+utile que si le réactif l'atteint : le \ce{CO2} est peu soluble dans l'eau
+(de l'ordre de $34$~mol\,m$^{-3}$), et il est consommé à mesure qu'il
+pénètre dans l'électrode. Le courant obtenu dépend donc à la fois de la
+cinétique, du transport des espèces dans les pores et de la conduction dans
+les deux phases.
+
+Ce travail s'inscrit dans la modélisation d'une photocathode pour la
+réduction du \ce{CO2} en \ce{CO}. Le dispositif complet associe un
+semi-conducteur, qui absorbe la lumière et fournit les électrons, et une
+électrode poreuse catalytique plongée dans l'électrolyte. Le semi-conducteur
+est décrit dans un document séparé ; le présent document porte sur
+l'électrode poreuse. Le couplage des deux, par le potentiel du métal qui les
+relie et par la continuité du courant, fera l'objet d'un troisième document.
+
+\paragraph{Modélisation des électrodes poreuses.} Résoudre le transport à
+l'échelle de chaque pore est hors de portée pour une électrode entière : la
+géométrie est complexe et mal connue, et les échelles vont du micromètre
+(pore) à plusieurs centaines de micromètres (électrode). La théorie des
+électrodes poreuses de Newman remplace le milieu réel par un milieu continu
+équivalent, dans lequel l'électrolyte et le solide coexistent en chaque
+point, et la réaction devient un terme source réparti dans le
+volume~\cite{newmanTheoreticalAnalysisCurrent1962,
+newmanPorouselectrodeTheoryBattery1975,bui<3ContinuumModeling2022}.
+La prise de moyenne volumique fournit une justification formelle de cette
+approche : elle déduit les équations macroscopiques des équations locales,
+fait apparaître les coefficients effectifs et précise les hypothèses sous
+lesquelles ils sont valables~\cite{whitakerMethodVolumeAveraging1999,
+leMultiscaleModelingDiffusion2017,mendez-vasquezUpscalingMassElectric2025}.
+Dans le cas le plus simple, diffusion et réaction du premier ordre à
+potentiel uniforme, on retrouve le modèle de Thiele, dont la solution
+analytique donne la profondeur de pénétration du réactif et le facteur
+d'efficacité de l'électrode~\cite{wanPotentialDependentThiele,
+blakeAnalyticalModellingCO2021}.
+
+\paragraph{Objectif.} L'objectif est de construire un modèle
+unidimensionnel de l'électrode poreuse qui soit à la fois résoluble
+numériquement et relié explicitement à la physique à l'échelle du pore.
+Chaque simplification est donc introduite comme une hypothèse nommée,
+dont on discute la validité, afin de pouvoir la lever si les résultats ne
+sont pas cohérents avec les mesures. Le modèle doit ensuite être résolu
+par un code vérifié, avant d'être couplé au semi-conducteur.
+
+\paragraph{Démarche et plan.} Le document suit le chemin du modèle local au
+modèle numérique :
+\begin{itemize}
+    \item \textbf{Description 3D à l'échelle du pore} : transport des espèces
+    par Nernst--Planck, électroneutralité, loi d'Ohm dans le solide, cinétique
+    de Butler--Volmer à l'interface et conditions aux limites.
+    \item \textbf{Homogénéisation} : prise de moyenne volumique des équations
+    locales, problèmes de fermeture, coefficients effectifs, puis projection
+    sur la direction normale à l'électrode.
+    \item \textbf{Hypothèses de réduction} : régime stationnaire, dispersion
+    et migration négligeables, potentiels uniformes et cinétique du premier
+    ordre, qui conduisent au modèle de Thiele et à sa solution analytique,
+    appliquée au couple \ce{CO2}/\ce{CO}.
+    \item \textbf{Modélisation numérique} : deux solutions de référence
+    (Thiele, Newman--Tobias), discrétisation du modèle 1D complet par
+    volumes finis, résolution par la méthode de Newton, implémentation et
+    vérification du code.
+    \item \textbf{Limites et extensions} du modèle de base, puis
+    \textbf{nombres adimensionnels} (Péclet, Damköhler, longueur de Debye)
+    qui en délimitent le domaine de validité.
+\end{itemize}
+Les annexes rappellent les outils de la prise de moyenne volumique,
+présentent l'homogénéisation de l'équation de Poisson et rassemblent les
+paramètres nécessaires aux simulations.

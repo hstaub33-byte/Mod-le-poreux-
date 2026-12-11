@@ -1,6 +1,6 @@
-\section*{Description 3D à l'échelle du pore}
+﻿\section{Description 3D à l'échelle du pore}
 
-\subsection*{Système étudié}
+\subsection{Système étudié}
 
 L'électrode poreuse considérée est représentée schématiquement en
 figure~\ref{fig:systeme}. Elle est constituée d'une phase solide conductrice
@@ -26,9 +26,11 @@ des espèces et la vitesse des réactions électrochimiques. Les paramètres
 géométriques pertinents seront introduits ultérieurement lors de l'homogénéisation
 du modèle.
 
-L'électrode poreuse est en contact avec une phase fluide située hors du milieu poreux, constituée du même électrolyte.
-Dans la suite, cette région est modélisée comme un réacteur piston et fournira les
-conditions aux limites du domaine poreux. %La suite est pas encore faite et ce sera une autre partie
+L'électrode poreuse est en contact avec une phase fluide située hors du
+milieu poreux, constituée du même électrolyte. Dans ce document, ses
+concentrations et son potentiel sont supposés connus : ils fournissent les
+conditions aux limites du domaine poreux. Sa modélisation, par exemple comme
+un réacteur piston, fera l'objet d'un travail ultérieur.
 
 \begin{figure}[H]
     \centering
@@ -44,6 +46,9 @@ La réaction électrochimique visée est la réduction du \ce{CO2} en \ce{CO} :
 \begin{equation}
     \ce{CO2 + 2H+ + 2e- -> CO + H2O}
 \end{equation}
+En milieu neutre ou basique, la même réduction s'écrit
+\ce{CO2 + H2O + 2e- -> CO + 2OH-} ; c'est la forme utilisée dans les cas
+tests. Dans les deux cas, $\sum_i z_i \nu_i = -n_e$.
 
 La modélisation de cette réaction nécessite de décrire le transport des
 espèces dans l'électrolyte, la circulation des électrons dans la phase
@@ -56,7 +61,7 @@ $A_{sf}$. % Je laisse Asf ? je pourrais mettre asf cat mais c'est lourd
 %--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 \newpage
-\subsection*{Transport des espèces dans $\Omega_l$}
+\subsection{Transport des espèces dans $\Omega_l$}
 
 Dans l'électrolyte, les espèces ioniques et moléculaires sont transportées
 par trois mécanismes. La diffusion tend à homogénéiser les concentrations en
@@ -106,8 +111,9 @@ active de l'interface, notée $A_{sf}^{\mathrm{cat}}$, du reste de
 l'interface où le carbone est nu. Dans le modèle retenu, seules les
 zones de l'interface portant le catalyseur sont supposées électrochimiquement
 actives \cite{leMultiscaleModelingDiffusion2017,le<3MultiscaleModelling2022}. De plus, la réduction du CO$_2$ en CO est considérée comme l'unique
-réaction électrochimique prise en compte, les réactions parasites telles que le dégagement
-d'hydrogène étant négligées \cite{goyalCompetitionCO2Reduction2020,marcandalliElectrolyteEffectsCO22022}. Le flux normal de l'espèce $i$ est alors relié à la
+réaction électrochimique du modèle de base, les réactions parasites telles que
+le dégagement d'hydrogène étant négligées~\cite{goyalCompetitionCO2Reduction2020,marcandalliElectrolyteEffectsCO22022}
+(le code traite toutefois plusieurs réactions, voir la section~\ref{sec:multi_reactions}). Le flux normal de l'espèce $i$ est alors relié à la
 densité de courant interfaciale par la loi de Faraday uniquement sur $A_{sf}^{\mathrm{cat}}$ \cite{newmanElectrochemicalSystems,newmanTheoreticalAnalysisCurrent1962} :
 \begin{subequations}
 \begin{align}
@@ -136,7 +142,7 @@ distingue la zone active du reste de la surface.
 %--------------------------------------------------------Potentiel électrolytique dans $\Omega_l$-----------------------------------------------------------------------------------
 %--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-\subsection*{Potentiel électrolytique dans $\Omega_l$}
+\subsection{Potentiel électrolytique dans $\Omega_l$}
 Le transport des espèces est couplé au champ électrique par
 le terme de migration de l'équation de Nernst--Planck. La détermination
 du potentiel électrolytique nécessite donc une relation supplémentaire.
@@ -151,8 +157,7 @@ que la somme des charges portées par les espèces dissoutes est nulle~\cite{new
 Cette relation remplace l'équation de Poisson lorsque la longueur de Debye
 est petite devant la taille des pores. Dans l'équation de Poisson
 adimensionnée, le terme $\Div(\Grad\varphi_l)$ est en effet multiplié par le
-carré de la longueur de Debye adimensionnée (voir section
-\og Nombres adimensionnels\fg{}), très petit : ce produit est
+carré de la longueur de Debye adimensionnée (voir section~\ref{sec:adim}), très petit : ce produit est
 quasiment nul, et la densité de charge l'est donc aussi, ce qui donne
 l'électroneutralité. Attention : c'est ce produit qui est négligeable, et non
 $\Div(\Grad\varphi_l)$ lui-même ; l'électroneutralité n'implique donc pas
@@ -160,7 +165,7 @@ $\Div(\Grad\varphi_l) = 0$. La relation~\eqref{eq:electroneutre} ne contient
 pas $\varphi_l$ : le potentiel prend la valeur qui maintient
 l'électroneutralité ; il est déterminé par la conservation du courant ionique.
 
-La validité de cette approximation est discutée à la section \og Limites du modèle et extensions possibles\fg{}.
+La validité de cette approximation est discutée à la section~\ref{sec:limites}.
 
 % Le champ électrique dans l'électrolyte résulte de la distribution des charges dans le fluide. L'équation de Poisson relie le laplacien du potentiel électrolytique à la densité volumique de charges libres portées par les ions en solution :
 
@@ -185,7 +190,7 @@ la phase solide conductrice.
 %--------------------------------------------------------Transport électronique dans $\Omega_s$-----------------------------------------------------------------------------------
 %--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-\subsection*{Transport électronique dans $\Omega_s$}
+\subsection{Transport électronique dans $\Omega_s$}
 
 Dans le modèle de base, la phase solide est supposée ohmique.
 Le transport des électrons est alors décrit par la loi d'Ohm,
@@ -233,7 +238,7 @@ la loi reliant la densité de courant interfaciale à ces potentiels.
 %--------------------------------------------------------BV$-----------------------------------------------------------------------------------
 %--------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 
-\subsection*{Loi de Butler--Volmer}
+\subsection{Loi de Butler--Volmer}
 
 La densité de courant interfaciale $j$ est décrite par une forme
 simplifiée de la loi de Butler--Volmer tenant compte des concentrations
@@ -322,7 +327,7 @@ Marcus--Gerischer étendue au PCET, qui tient explicitement compte des
 Une telle description constitue une perspective d'amélioration
 naturelle du présent modèle.
 
-\subsection*{Conditions aux limites externes}
+\subsection{Conditions aux limites externes}
 
 Les conditions aux limites retenues correspondent aux hypothèses
 classiquement utilisées dans les modèles d'électrodes poreuses
@@ -336,7 +341,7 @@ l'électroneutralité, $\sum_i z_i C_i^0 = 0$. Le courant capacitif n'étant pas
 de base, le régime transitoire n'est décrit que pour des variations lentes de la double
 couche.
 
-\subsubsection*{Collecteur de courant}
+\subsubsection{Collecteur de courant}
 Le collecteur de courant assure l'alimentation électronique de la phase
 solide. Le potentiel de la phase solide y est imposé. Bien qu'il soit
 en contact avec l'électrolyte, le collecteur est supposé électrochimiquement inerte :
@@ -364,7 +369,7 @@ chaque espèce et l'électroneutralité imposent en effet
 $\left(\sum_i z_i^2 C_i\right)\vec{n}\cdot\Grad\varphi_l = 0$.
 
 
-\subsubsection*{Parois inertes}
+\subsubsection{Parois inertes}
 Les frontières correspondant aux parois isolantes du domaine
  sont supposées imperméables aux espèces
 et ne permettent aucun transfert de charge :
@@ -380,7 +385,7 @@ et ne permettent aucun transfert de charge :
 
 
 
-\subsubsection*{Interface électrode poreuse/phase homogène}
+\subsubsection{Interface électrode poreuse/phase homogène}
 
 Les valeurs fournies par la phase homogène sont supposées connues dans ce travail :
 les concentrations et le potentiel électrolytique sont donc imposés à l'interface.
@@ -395,7 +400,7 @@ C_i = C_i^{\text{hom}}
 \varphi_l = \varphi_l^{\text{hom}}
 \end{equation}
 \begin{equation}
-\vec{n}_s \cdot \sigma_s \Grad \varphi_s = 0
+\vec{n} \cdot \sigma_s \Grad \varphi_s = 0
 \end{equation}
 \label{eq:CLinterfacehomogene}
 \end{subequations}
@@ -406,7 +411,7 @@ indépendantes ($N$ désignant le nombre d'espèces), et la condition sur $\varp
 C'est par cette frontière que le courant ionique quitte l'électrode poreuse.
 
 
-\subsection*{Remarque sur la résolution numérique}
+\subsection{Remarque sur la résolution numérique}
 
 Dans l'électrolyte, le modèle comporte $N+1$ équations, les $N$ équations de
 conservation~\eqref{eq:conservation} et la relation

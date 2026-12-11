@@ -1,8 +1,8 @@
-% !TEX root = main.tex
+﻿% !TEX root = main.tex
 \maketitle
 \vspace{-1.5cm}
 
-\section*{Approche par homogénéisation spatiale}
+\section{Approche par homogénéisation spatiale}
 % ============================================================
 L'objectif est maintenant de passer du modèle local défini à l'échelle du
 pore à une description macroscopique de l'électrode poreuse. Pour cela, on
@@ -53,7 +53,7 @@ transport~\eqref{eq:transport}.
 
 
 
-\subsection*{Équation de conservation}
+\subsection{Équation de conservation}
 
 
 L'équation de conservation en 3D pour l'espèce $i$ s'écrit :
@@ -161,7 +161,7 @@ macroscopique, que par ce terme source.
 
 % ============================================================
 
-\subsection*{Flux de Nernst--Planck}
+\subsection{Flux de Nernst--Planck}
 
 
 Le flux molaire de l'espèce $i$ est décrit par l'équation de Nernst--Planck,
@@ -177,7 +177,7 @@ $\varphi_l$ le potentiel électrique dans le fluide.
 % ============================================================
 \bigskip
 
-\subsubsection*{Terme diffusif}
+\subsubsection{Terme diffusif}
 
 En appliquant la moyenne superficielle au terme diffusif :
 \begin{equation}
@@ -439,7 +439,7 @@ un coefficient de diffusion global $\varepsilon_l D_i^{\mathrm{eff}} =
 % ============================================================
 
 % ============================================================
-\subsubsection*{Terme migratoire}
+\subsubsection{Terme migratoire}
 
 La migration est le déplacement des ions sous l'effet du champ électrique.
 Le flux migratoire en un point est proportionnel au produit de la
@@ -659,7 +659,7 @@ qui tient compte de l'influence de la microstructure poreuse
 le terme convectif, qui introduit un phénomène supplémentaire :
 la dispersion hydrodynamique.
 % ============================================================
-\subsubsection*{Terme convectif}
+\subsubsection{Terme convectif}
 
 La convection est le transport des espèces par l'écoulement du fluide. Le
 flux convectif en un point est le produit de la concentration et de la
@@ -790,7 +790,7 @@ directions perpendiculaires : c'est la dispersion transverse.
 % ============================================================
 % PAGE 5
 % ============================================================
-\subsubsection*{Réunification des termes}
+\subsubsection{Réunification des termes}
 
 Le flux total étant la somme des trois mécanismes, on additionne les
 résultats obtenus pour les termes diffusif \eqref{eq:diff_eff}, migratoire
@@ -863,7 +863,7 @@ chemins de diffusion et de migration ($\tens{D}_i^{\mathrm{eff}}$,
 $\tens{D}_i^{\mathrm{eff,mig}}$), et elle crée des hétérogénéités de vitesse
 qui ajoutent une dispersion ($\tens{D}^{\mathrm{disp}}$).
 
-\subsection*{Hypothèse d'électroneutralité}
+\subsection{Hypothèse d'électroneutralité}
 Dans le modèle local, l'électrolyte est supposé électroneutre en tout point.
 Cette relation étant linéaire, sa moyenne s'obtient directement :
 $\avg{\sum_i z_iC_i} = \varepsilon_l\sum_i z_i\avg{C_i}^l = 0$, soit :
@@ -884,7 +884,7 @@ d'Ohm, dont la forme homogénéisée est dérivée dans la section suivante.
 % PAGE 6
 % ============================================================
 
-\subsection*{Loi d'Ohm}
+\subsection{Loi d'Ohm}
 
 La loi d'Ohm décrit le transport du courant électrique dans la phase
 solide $\Omega_s$. Le traitement est analogue à celui du terme diffusif,
@@ -1055,7 +1055,7 @@ $\varepsilon_s\tens{\sigma}^{\mathrm{eff}}$, est donc nettement inférieure à
 celle du carbone massif. Ce résultat suppose que les fibres forment un réseau
 continu, connecté du collecteur à l'interface avec la phase homogène ; les
 résistances de contact entre fibres, négligées ici, sont discutées dans la
-section \og Limites du modèle et extensions possibles\fg{}. Le second membre
+section~\ref{sec:limites}. Le second membre
 traduit le transfert du courant : là où la réaction a lieu, le courant quitte
 la phase solide pour passer dans l'électrolyte.
 
@@ -1066,7 +1066,7 @@ effets de la microstructure sont incorporés dans les différents
 coefficients effectifs, ce qui permet de représenter leur influence sans
 résoudre explicitement la géométrie des pores.
 
-\subsection*{Système}
+\subsection{Système}
 Les équations homogénéisées obtenues précédemment sont donc regroupées afin
 de former un système macroscopique général décrivant les transferts de matière
 et de charge dans l'électrode poreuse. Chaque équation joue un rôle physique
@@ -1205,7 +1205,7 @@ par la suite, seule leur composante selon la direction normale à l'électrode
 intervient ; on les notera alors comme des grandeurs scalaires. Cette
 projection est détaillée au début de la section suivante.
 
-\subsection*{Conditions limites}
+\subsection{Conditions limites}
 
 Le système homogénéisé \eqref{eq:sys1}--\eqref{eq:sys3} doit être complété
 par des conditions limites traduisant les échanges avec le milieu extérieur
@@ -1282,7 +1282,7 @@ effet n'apparaît qu'à travers les conditions imposées à l'interface avec la
 phase homogène et, éventuellement, une dispersion transverse dans
 l'épaisseur.
 
-\subsection*{Récapitulatif des hypothèses de l'homogénéisation}
+\subsection{Récapitulatif des hypothèses de l'homogénéisation}
 
 Le passage du modèle local au modèle homogénéisé repose sur les hypothèses
 suivantes :

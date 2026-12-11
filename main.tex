@@ -59,43 +59,50 @@
 
 \begin{document}
 \maketitle
-\input{nomenclature}         % <-- charge les \nomenclature{...}
+\input{0_nomenclature}         % <-- charge les \nomenclature{...}
 \renewcommand{\nomname}{Nomenclature}
 \printnomenclature           % <-- affiche la liste
+
 \newpage
-\input{Intro}
+\setcounter{tocdepth}{2}
+\tableofcontents
+
+
 \newpage
-\input{Pres_modele}
+\input{1_Intro}
+\newpage
+\input{2_Pres_modele}
 \newpage %Ici faudra que je rajoute réacteur piston phase homogène
-\input{passage_3D_1D}
+\input{3_passage_3D_1D}
 \newpage
-\input{Sys_etud_act}
+\input{4_Sys_etud_act}
 \newpage
-\input{module_thiele}
+\input{5_module_thiele}
 \newpage
-\input{mod_act}
+\input{6_mod_act}
 \newpage
-\input{modelisation}
+\input{7_modelisation}
 \newpage
-\input{Hyp_supp}
+\input{8_Hyp_supp}
 \newpage
-\input{nombres_adimensionnels}
+\input{9_nombres_adimensionnels}
 %\newpage
 %\input{Modele_cinetique}
 \newpage
 
 
-\input{Conclusion}
+\input{10_Conclusion}
 
 \newpage
+\addcontentsline{toc}{section}{Références}
 \bibliographystyle{plain}
 \bibliography{Poreux}
 
 \newpage
 \appendix
-\input{Rapp_theo}
+\input{A0_Rapp_theo}
 \newpage
-\input{homo_poisson}
+\input{A1_homo_poisson}
 \newpage
-\input{A_demander}
+\input{A2_A_demander}
 \end{document}
