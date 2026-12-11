@@ -259,7 +259,9 @@ Le terme d'accumulation a disparu par électroneutralité : cette équation ne
 contient pas de dérivée temporelle. Comme elle est une combinaison des bilans,
 on ne peut pas conserver à la fois tous les bilans et cette équation : le
 bilan d'une espèce chargée $q$, choisie parmi les ions qui ne réagissent pas,
-est remplacé par l'électroneutralité~\eqref{eq:EN1D}. Toutes les
+est remplacé par l'électroneutralité~\eqref{eq:EN1D}. Dans le code, $q$ est la
+première espèce chargée du fichier de données qui n'intervient dans aucune
+réaction ; s'il n'y en a pas, le calcul s'arrête avec un message. Toutes les
 concentrations sont conservées comme inconnues. On a ainsi en chaque point
 $N+2$ inconnues, les $N$ concentrations, $\varphi_l$ et $\varphi_s$, et
 $N+2$ équations : $N-1$ bilans d'espèces, l'électroneutralité, la
@@ -340,8 +342,37 @@ j_k = j_{0,\mathrm{ref}}
 La densité de courant au nœud $k$ ne dépend que des inconnues de ce même
 nœud : $C_{\ce{CO2},k}$, $C_{\ce{CO},k}$, $\varphi_{s,k}$ et $\varphi_{l,k}$.
 Dans la jacobienne, elle ne contribue donc qu'aux blocs diagonaux. Dans
-l'implémentation actuelle, une même concentration de référence $C_{\mathrm{ref}}$
-est utilisée pour le \ce{CO2} et pour le \ce{CO}.
+l'implémentation, chaque réaction a sa propre concentration de référence
+$C_{\mathrm{ref}}$, commune à toutes les espèces de cette réaction : pour la
+réduction du \ce{CO2}, $C_{\ce{CO2}}^{\mathrm{ref}} = C_{\ce{CO}}^{\mathrm{ref}}
+= C_{\mathrm{ref}}$.
+
+\paragraph{Plusieurs réactions.} Le code traite un nombre quelconque $N_r$ de
+réactions, indicées par $\ell$, par exemple la réduction du \ce{CO2} et le
+dégagement d'hydrogène. Chacune a ses paramètres $j_{0,\ell}^{\mathrm{ref}}$,
+$E_{\mathrm{eq},\ell}^{\mathrm{ref}}$, $\alpha_{a,\ell}$, $\alpha_{c,\ell}$,
+$n_{e,\ell}$, $C_{\mathrm{ref},\ell}$, ses coefficients stœchiométriques
+$\nu_{\ell,i}$ et ses ordres de réaction $\gamma^c_{\ell,i}$ (branche
+cathodique) et $\gamma^a_{\ell,i}$ (branche anodique) :
+\begin{equation}
+j_{\ell,k} = j_{0,\ell}^{\mathrm{ref}}
+\left[
+\prod_i \left(\frac{C_{i,k}}{C_{\mathrm{ref},\ell}}\right)^{\gamma^c_{\ell,i}}
+\exp\!\left(-\frac{\alpha_{c,\ell} F \eta_{\ell,k}}{RT}\right)
+-
+\prod_i \left(\frac{C_{i,k}}{C_{\mathrm{ref},\ell}}\right)^{\gamma^a_{\ell,i}}
+\exp\!\left(\frac{\alpha_{a,\ell} F \eta_{\ell,k}}{RT}\right)
+\right],
+\label{eq:BV_multi}
+\end{equation}
+avec $\eta_{\ell,k} = \varphi_{s,k} - \varphi_{l,k} - E_{\mathrm{eq},\ell}^{\mathrm{ref}}$.
+Le terme source de l'espèce $i$ devient
+$a\,\omega_k\sum_\ell \nu_{\ell,i}\,j_{\ell,k}/(n_{e,\ell}F)$, et le courant
+échangé, dans~\eqref{eq:charge_discret} et~\eqref{eq:ohm_discret},
+$a\,\omega_k\sum_\ell j_{\ell,k}$. La réduction du \ce{CO2} en \ce{CO}
+de~\eqref{eq:BV_discret} correspond à $N_r = 1$, $\gamma^c_{\ce{CO2}} = 1$,
+$\gamma^a_{\ce{CO}} = 1$ et tous les autres ordres nuls. Chaque $j_{\ell,k}$ ne
+dépend toujours que des inconnues du nœud $k$.
 
 La conservation du courant ionique s'écrit de même, sans terme temporel :
 \begin{equation}
@@ -642,6 +673,13 @@ les dérivées par rapport aux potentiels s'en déduisent :
 \frac{\partial j_k}{\partial \varphi_{s,k}} &= \frac{\partial j_k}{\partial \eta_k} ,\\[0.2cm]
 \frac{\partial j_k}{\partial \varphi_{l,k}} &= -\frac{\partial j_k}{\partial \eta_k} .
 \end{align*}
+Avec plusieurs réactions et des ordres quelconques~\eqref{eq:BV_multi}, la
+dérivée d'un produit $P = \prod_i (C_i/C_{\mathrm{ref}})^{\gamma_i}$ par
+rapport à $C_i$ est calculée terme à terme,
+$\gamma_i\,(C_i/C_{\mathrm{ref}})^{\gamma_i - 1}\,C_{\mathrm{ref}}^{-1}
+\prod_{i' \neq i}(C_{i'}/C_{\mathrm{ref}})^{\gamma_{i'}}$, sans diviser $P$
+par $C_i$ : elle reste exacte quand une concentration est nulle, par exemple
+celle d'un produit absent de la phase homogène.
 
 \paragraph{Électroneutralité.} La ligne de l'espèce $q$ au nœud $k$ s'écrit
 \begin{equation*}
@@ -752,12 +790,101 @@ représentable en double précision dès $\phi \approx 710$. Le rapport est donc
 \end{equation}
 qui ne fait intervenir que des exponentielles d'arguments négatifs ou nuls.
 
+Avec plusieurs réactions qui consomment le \ce{CO2}, leurs constantes
+cinétiques s'additionnent dans le module de Thiele :
+$k_r = \sum_\ell (-\nu_{\ell,\ce{CO2}})\,j_{0,\ell}^{\mathrm{ref}}
+\exp(-\alpha_{c,\ell}F\eta_\ell/RT)/(n_{e,\ell}F\,C_{\mathrm{ref},\ell})$,
+avec $\eta_\ell = E - \varphi_l^{\mathrm{hom}} - E_{\mathrm{eq},\ell}^{\mathrm{ref}}$.
+Si le fichier de données ne contient pas les espèces \ce{CO2} et \ce{CO}, ou
+si aucune réaction ne consomme le \ce{CO2}, la solution de Thiele ne
+s'applique pas : toutes les concentrations sont alors initialisées à leur
+valeur dans la phase homogène, avec les mêmes potentiels uniformes.
+
 Cette initialisation est très proche de la solution lorsque les hypothèses de
 Thiele sont presque vérifiées. Pour des surtensions plus fortes ou des
 conductivités plus faibles, l'écart initial peut devenir trop grand pour la
 méthode de Newton ; une continuation en potentiel, qui part d'une surtension
 faible et l'augmente progressivement en réutilisant chaque solution comme
 point de départ de la suivante, n'est pas encore implémentée.
+
+% ============================================================
+\subsection*{Implémentation}
+
+Le modèle 1D est programmé en C99 dans le dossier \texttt{EC/} du code commun
+au semi-conducteur et à l'électrochimie. Le mode de calcul est choisi dans
+\texttt{choix.ini} : \texttt{modele = EC} pour l'électrode seule,
+\texttt{SC\_EC} pour le couplage avec le semi-conducteur, décrit dans un
+document séparé. Toutes les grandeurs sont en unités SI.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lp{10.5cm}@{}}
+\hline
+\textbf{Fichier} & \textbf{Rôle} \\
+\hline
+\texttt{structures\_ec.h} & Types : \texttt{EC\_Probleme} (milieu, espèces, réactions, réglages), \texttt{EC\_Maillage}, \texttt{EC\_Etat} \\
+\texttt{maillage\_ec.c} & Nœuds $z_k$, pas $h_k$, volumes $\omega_k$~\eqref{eq:omega_ec} \\
+\texttt{initialisation\_ec.c} & Module de Thiele, initialisation par Thiele ou uniforme \\
+\texttt{newton\_ec.c} & Assemblage du résidu et de la jacobienne, méthode de Newton \\
+\texttt{pilotage\_ec.c} & Enchaînement du calcul (figure~\ref{fig:logigramme_newton}) \\
+\texttt{sorties\_ec.c} & Écriture des profils \\
+\hline
+\end{tabular}
+\caption{Fichiers du module électrochimique (dossier \texttt{EC/}), chacun avec son \texttt{.h}.}
+\label{tab:modules_ec}
+\end{table}
+
+\paragraph{Fichier de données.} Le fichier désigné par la clé
+\texttt{donnees\_EC} de \texttt{choix.ini} décrit l'électrode. Il est organisé
+en sections \texttt{[type]} ou \texttt{[type nom]} contenant des lignes
+\texttt{cle = valeur}. Les clés portent le nom des symboles de ce document
+(tableau~\ref{tab:cles_ec}). Les espèces et les réactions sont repérées par
+leur nom : l'ordre des sections n'a pas d'importance.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lp{4.3cm}p{7.6cm}@{}}
+\hline
+\textbf{Section} & \textbf{Clés} & \textbf{Grandeurs} \\
+\hline
+\texttt{[parametres]} & \texttt{Lm}, \texttt{Lb} & $L_m$, $L_b$ (m) \\
+ & \texttt{eps\_l}, \texttt{eps\_s} & $\varepsilon_l$, $\varepsilon_s$ \\
+ & \texttt{sigma\_eff}, \texttt{av\_cat} & $\sigma^{\mathrm{eff}}$ (S\,m$^{-1}$), $a = a_v^{\mathrm{cat}}$ (m$^{-1}$) \\
+ & \texttt{E}, \texttt{phi\_l\_hom}, \texttt{T} & $E$, $\varphi_l^{\mathrm{hom}}$ (V), $T$ (K) \\
+\texttt{[espece NOM]} & \texttt{z}, \texttt{D\_tot}, \texttt{D\_eff}, \texttt{C\_hom} & $z_i$, $D_i^{\mathrm{tot}}$, $D_i^{\mathrm{eff}}$ (m$^2$\,s$^{-1}$), $C_i^{\mathrm{hom}}$ (mol\,m$^{-3}$) \\
+\texttt{[reaction NOM]} & \texttt{nu\_ESPECE} & $\nu_{\ell,i}$ (nul par défaut) \\
+ & \texttt{ordre\_c\_ESPECE}, \texttt{ordre\_a\_ESPECE} & $\gamma^c_{\ell,i}$, $\gamma^a_{\ell,i}$ (nuls par défaut) \\
+ & \texttt{alpha\_a}, \texttt{alpha\_c}, \texttt{ne} & $\alpha_{a,\ell}$, $\alpha_{c,\ell}$, $n_{e,\ell}$ \\
+ & \texttt{j0\_ref}, \texttt{E\_eq\_ref}, \texttt{C\_ref} & $j_{0,\ell}^{\mathrm{ref}}$ (A\,m$^{-2}$), $E_{\mathrm{eq},\ell}^{\mathrm{ref}}$ (V), $C_{\mathrm{ref},\ell}$ (mol\,m$^{-3}$) \\
+ & \texttt{E\_rev} & tension de la réaction globale (V), pour le rendement en mode couplé (facultative) \\
+\texttt{[maillage]} & \texttt{h\_min}, \texttt{ratio} & $h_{\min}$ (m), $r$ \\
+\texttt{[numerique]} & \texttt{newton\_tol\_C}, \texttt{newton\_tol\_phi} & tolérances d'arrêt de Newton (mol\,m$^{-3}$, V) \\
+ & \texttt{newton\_iter\_max}, \texttt{newton\_delta\_max} & nombre maximal d'itérations, seuil $\delta_{\max}$ (V) \\
+ & \texttt{C\_min} & plancher $C_{\min}$ des concentrations (mol\,m$^{-3}$) \\
+\hline
+\end{tabular}
+\caption{Sections et clés du fichier de données de l'électrode. Les clés
+\texttt{pas\_min}, \texttt{cfl}, \texttt{euler\_pas\_max} et
+\texttt{euler\_seuil} sont lues mais pas encore utilisées en mode
+\texttt{EC}.}
+\label{tab:cles_ec}
+\end{table}
+
+Une clé inconnue, en double ou manquante, ou une valeur hors de son domaine,
+arrête le chargement avec le fichier, la ligne et la clé fautive.
+
+\paragraph{Sorties.} Les profils sont écrits dans \texttt{sorties/profils.csv}
+(séparateur virgule) et \texttt{sorties/profils.txt} (colonnes alignées) : une
+ligne par nœud, avec $z$ (m), la concentration de chaque espèce
+(mol\,m$^{-3}$), $\varphi_l$ et $\varphi_s$ (V), puis, si l'initialisation de
+Thiele s'applique, les concentrations de Thiele pour comparaison (colonnes
+suffixées \texttt{\_ref}).
+
+\paragraph{Compilation et exécution.} Depuis le dossier du code, \texttt{make}
+(ou \texttt{mingw32-make} sous Windows) compile l'exécutable
+\texttt{simulateur}, lancé par \texttt{./simulateur [choix.ini]}.
 
 % ============================================================
 \subsection*{Vérification du code}
@@ -778,7 +905,7 @@ analytiques.
 \paragraph{Cas test.} Le premier cas est choisi pour que les
 hypothèses du modèle de Thiele soient presque vérifiées. L'électrode a une
 épaisseur $l_e = 10~\mu$m, avec $\varepsilon_l = \varepsilon_s = 0{,}5$,
-$\sigma_s = 1000$~S\,m$^{-1}$ et
+$\sigma^{\mathrm{eff}} = 1000$~S\,m$^{-1}$ et
 $a_v^{\mathrm{cat}} = 10^7$~m$^{-1}$. Le potentiel imposé
 $E = -0{,}76$~V, avec $\varphi_l^{\mathrm{hom}} = 0$ et
 $E_{\mathrm{eq}}^{\mathrm{ref}} = -0{,}11$~V, donne une surtension de
@@ -882,7 +1009,7 @@ numériquement, le même cas est recalculé en augmentant l'épaisseur de
 l'électrode, toutes choses égales par ailleurs : la longueur de pénétration
 reste $\delta = 5{,}33~\mu$m, et $\phi = l_e/\delta$ croît avec $l_e$. Pour
 que les potentiels restent uniformes malgré l'épaisseur, la conductivité du
-solide est portée à $\sigma_s = 10^6$~S\,m$^{-1}$ et la concentration des
+solide est portée à $\sigma^{\mathrm{eff}} = 10^6$~S\,m$^{-1}$ et la concentration des
 ions à $10^5$~mol\,m$^{-3}$, deux valeurs de test. Le maillage est raffiné
 aux deux bords, avec $h_{\min} = 10$~nm et $r = 1{,}02$, de façon à résoudre
 la couche de réaction. Le facteur d'efficacité du calcul est obtenu à partir

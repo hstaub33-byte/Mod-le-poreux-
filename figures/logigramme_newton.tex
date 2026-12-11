@@ -19,9 +19,9 @@
 ]
 
 % ---------------- Préparation ----------------
-\node[debut] (lecture) {Lecture des données\\ \texttt{donnees.ini}};
+\node[debut] (lecture) {Lecture des données\\ \texttt{choix.ini}, \texttt{donnees\_EC.ini}};
 \node[etape, below=of lecture] (maillage) {Construction du maillage\\ nœuds $z_k$, pas $h_k$, volumes $\omega_k$};
-\node[etape, below=of maillage] (init) {Initialisation par la solution de Thiele\\ $U^{(0)}$, puis $m = 0$};
+\node[etape, below=of maillage] (init) {Initialisation par la solution de Thiele\\ (uniforme si elle ne s'applique pas)\\ $U^{(0)}$, puis $m = 0$};
 
 % ---------------- Boucle de Newton ----------------
 \node[etape, below=0.75cm of init] (assemblage) {Assemblage du résidu $\mathcal{F}(U^{(m)})$\\ et de la jacobienne $J(U^{(m)})$};
@@ -33,7 +33,7 @@
 \node[test, below=of conv] (iter) {$m + 1 < m_{\max}$ ?};
 
 % ---------------- Sorties ----------------
-\node[sortie, fill=green!10, right=of conv] (succes) {Écriture des profils\\ \texttt{profils.csv}};
+\node[sortie, fill=green!10, right=of conv] (succes) {Écriture des profils\\ \texttt{profils.csv}, \texttt{profils.txt}};
 \node[sortie, fill=red!10, right=of fini]   (echec)  {Échec\\ pas de convergence};
 
 % ---------------- Flèches principales ----------------
