@@ -1,8 +1,6 @@
 ﻿% !TEX root = main.tex
-\maketitle
-\vspace{-1.5cm}
-
 \section{Approche par homogénéisation spatiale}
+\label{sec:homogeneisation}
 % ============================================================
 L'objectif est maintenant de passer du modèle local défini à l'échelle du
 pore à une description macroscopique de l'électrode poreuse. Pour cela, on
@@ -74,7 +72,7 @@ fait le bilan de l'espèce $i$ dans un petit morceau d'électrode, contenant à
 la fois des fibres et du liquide :
 \begin{equation}
 \left\langle \frac{\partial C_i}{\partial t} \right\rangle + \avg{\Div \vec{N}_i} = 0
-\label{eq:cons1D}
+\label{eq:cons_moy}
 \end{equation}
 Le théorème de transport \eqref{eq:transport} permet d'échanger la moyenne et
 la dérivée temporelle : les fibres étant immobiles, la quantité d'espèce
@@ -424,9 +422,10 @@ l'aide de la tortuosité $\tau$ :
 où $n_z$ et $b_z$ sont les composantes de $\vec{n}$ et de $\vec{b}$ selon une
 direction quelconque $z$. La tortuosité mesure l'allongement des chemins
 imposé par la microstructure : elle vaut $1$ en l'absence d'obstacles et
-augmente lorsque les pores deviennent plus sinueux. On l'interprète souvent
-comme le carré du rapport entre la longueur moyenne du chemin réellement
-parcouru dans les pores et l'épaisseur traversée. Elle peut être calculée à
+augmente lorsque les pores deviennent plus sinueux. Selon les auteurs, la
+tortuosité désigne le rapport entre la longueur moyenne du chemin réellement
+parcouru dans les pores et l'épaisseur traversée, ou le carré de ce rapport ;
+la définition~\eqref{eq:tortuosite} correspond à la seconde convention. Elle peut être calculée à
 partir du problème de fermeture, mesurée, ou estimée par des corrélations
 empiriques, comme celle de Bruggeman, $\tau = \varepsilon_l^{-1/2}$, qui donne
 un coefficient de diffusion global $\varepsilon_l D_i^{\mathrm{eff}} =
@@ -519,7 +518,8 @@ la seconde un terme de surface :
 + \frac{1}{V}\int_{A_{sf}} \widetilde{\varphi}_l\,\vec{n}\, dA
 \end{equation}
 
-Une fluctuation étant de moyenne nulle par définition,
+Une fluctuation étant de moyenne nulle, à la séparation des échelles
+près~\cite{whitakerMethodVolumeAveraging1999},
 $\avg{\widetilde{\varphi}_l} = \varepsilon_l\avg{\widetilde{\varphi}_l}^l = 0$
 d'après~\eqref{eq:relation_moy}. Son gradient est donc nul, et seul le
 terme de surface subsiste :
@@ -541,7 +541,7 @@ pour la diffusion avec $\tilde{C}_i$.
 
 \paragraph{Terme 3 :}
 $\Grad\avg{\varphi_l}^l$ est constant à l'échelle du pore et sort de l'intégrale.
-Or $\avg{\tilde{C}_i}^l = 0$ par définition de la fluctuation :
+Or $\avg{\tilde{C}_i}^l = 0$, pour la même raison :
 \begin{equation}
 \frac{1}{V}\int_{V_l} \tilde{C}_i \Grad\avg{\varphi_l}^l\, dV
 = \varepsilon_l \Grad\avg{\varphi_l}^l \underbrace{\avg{\tilde{C}_i}^l}_{=0} = \vec{0}
@@ -1152,7 +1152,13 @@ même pour $\tilde{\eta}$ avec $\vec{d}$ et $\vec{e}$. Le vecteur $\vec{b}$
 étant de l'ordre de la taille des pores, on a
 $\avg{\tilde{C}_k}^{sf} \sim \ell_p\,\|\Grad\avg{C_k}^l\| \sim
 (\ell_p/l_e)\,\avg{C_k}^l$ : ces termes sont petits grâce à la séparation
-des échelles. Les termes d'ordre deux sont négligeables si les
+des échelles. Cette estimation suppose que la concentration moyenne varie sur l'épaisseur
+$l_e$. Lorsque la réaction est rapide devant la diffusion ($\phi \gg 1$,
+section~\ref{sec:thiele}), elle varie en fait sur la longueur de pénétration
+$\delta = l_e/\phi$, et la condition devient $\ell_p \ll \delta$ : la couche
+où se produit la réaction doit contenir plusieurs pores. La même condition
+s'applique à la séparation des échelles~\eqref{eq:separation_echelles} au
+voisinage de l'interface avec la phase homogène. Les termes d'ordre deux sont négligeables si les
 fluctuations sont faibles devant les moyennes et, en raison du caractère
 exponentiel de la loi, si les fluctuations de surtension restent petites
 devant le potentiel thermique, $|\tilde{\eta}| \ll RT/F \approx 25$~mV. On
@@ -1267,20 +1273,11 @@ La phase solide ne se prolongeant pas dans la phase homogène, le courant
 %\varepsilon_0
 %\frac{\partial \varphi_l}{\partial \zeta}.
 %\end{equation*}
-\paragraph{Vitesse en géométrie unidimensionnelle.} Pour un fluide
+\paragraph{Conservation de la masse du fluide.} Pour un fluide
 incompressible et une matrice rigide, la conservation de la masse du fluide,
 moyennée à l'aide du théorème~\eqref{eq:moy_spatiale_div} et de la condition de
-non-glissement sur $A_{sf}$, impose $\Div\avg{\vec{v}} = 0$. En géométrie
-unidimensionnelle, la vitesse superficielle normale à l'électrode est donc
-uniforme dans l'épaisseur. Le collecteur étant une plaque métallique
-pleine, elle y est nulle, et donc nulle partout : la convection normale à
-l'électrode disparaît. Seule une électrode traversée par l'électrolyte
-(collecteur perméable) permettrait une vitesse normale non nulle. Un
-écoulement parallèle à l'électrode, par exemple induit par le bullage dans la
-phase homogène, reste possible, mais il ne peut pas être décrit en 1D : son
-effet n'apparaît qu'à travers les conditions imposées à l'interface avec la
-phase homogène et, éventuellement, une dispersion transverse dans
-l'épaisseur.
+non-glissement sur $A_{sf}$, impose $\Div\avg{\vec{v}} = 0$. Ses conséquences
+en géométrie unidimensionnelle sont discutées au début de la section suivante.
 
 \subsection{Récapitulatif des hypothèses de l'homogénéisation}
 
@@ -1306,6 +1303,8 @@ suivantes :
     voisinage de l'interface, ce qui permet d'évaluer la loi cinétique
     avec les grandeurs moyennes ;
     \item réseau de fibres continu, résistances de contact négligées.
+    \item longueur de pénétration de la réaction grande devant la taille des
+    pores, $\ell_p \ll \delta = l_e/\phi$ ;
 \end{itemize}
 
 \bigskip
