@@ -1,10 +1,14 @@
-﻿\section{Homogénéisation de l'équation de Poisson}
+﻿% !TEX root = main.tex
+\section{Homogénéisation de l'équation de Poisson}
+\label{sec:homo_poisson}
 À titre d'extension, on présente également l'homogénéisation de
 l'équation de Poisson, qui permet de décrire explicitement les
-effets de charge d'espace lorsque l'hypothèse d'électroneutralité n'est plus vérifiée.
+effets de charge d'espace lorsque l'hypothèse d'électroneutralité n'est plus
+vérifiée (section~\ref{sec:limites}).
 
 On réutilise ici, pour les fluctuations du potentiel $\widetilde{\varphi}_l$,
-la fermeture introduite pour le terme migratoire. Cette analogie constitue
+la fermeture introduite pour le terme migratoire à la
+section~\ref{sec:homogeneisation}, $\widetilde{\varphi}_l = \vec{d}\cdot\Grad\avg{\varphi_l}^l$. Cette analogie constitue
 toutefois une approximation plus forte encore dans le cas de Poisson :
 le problème de fermeture y est en principe couplé aux fluctuations de
 concentration, puisque c'est précisément la distribution de charge qui
@@ -13,7 +17,8 @@ comme pour la diffusion ou la migration, revient à négliger ce couplage. La
 dérivation qui suit doit donc être comprise comme indicative, fournissant la
 structure du modèle homogénéisé plutôt qu'une fermeture rigoureuse.
 
-En appliquant la moyenne superficielle à l'équation de Poisson :
+En appliquant la moyenne superficielle à l'équation de
+Poisson~\eqref{eq:poisson} :
 
 \begin{equation}
 -\varepsilon_0 \varepsilon_r \avg{\Div\left(\Grad \varphi_l\right)} = F\sum_i z_i \avg{C_i}
@@ -73,7 +78,7 @@ En utilisant la relation entre moyenne superficielle et moyenne intrinsèque
 F\sum_i z_i \avg{C_i} = F\sum_i z_i \varepsilon_l \avg{C_i}^l
 \end{equation}
 
-\subsection{Réunification}
+\subsection{Équation homogénéisée}
 
 En combinant les membres de gauche et de droite, on obtient l'équation
 de Poisson homogénéisée :
@@ -86,5 +91,20 @@ de Poisson homogénéisée :
 \label{eq:poisson_homo}
 \end{equation}
 
-Le second membre représente la charge totale par unité de volume : à
-l'électroneutralité globale, la charge du fluide compense celle de la surface et il s'annule.
+Le second membre représente la charge totale par unité de volume du milieu
+poreux : celle de l'électrolyte et celle portée par la surface du solide.
+
+\paragraph{Limite électroneutre.} Lorsque la longueur de Debye est petite
+devant la taille des pores (section~\ref{sec:adim}), le membre de gauche est
+négligeable et l'équation~\eqref{eq:poisson_homo} se réduit à une condition
+d'électroneutralité à l'échelle macroscopique :
+\begin{equation}
+F\sum_i z_i\, \varepsilon_l \avg{C_i}^l + a_v \sigma_q = 0 .
+\label{eq:EN_surface}
+\end{equation}
+La charge de l'électrolyte compense alors celle de la surface, portée par la
+double couche. On retrouve l'électroneutralité~\eqref{eq:electroneutre_homo}
+utilisée dans le modèle lorsque cette charge de surface est négligeable devant
+la charge ionique disponible, $a_v|\sigma_q| \ll \varepsilon_l F C_{\mathrm{ref}}$,
+c'est-à-dire lorsque la double couche ne retient qu'une faible fraction des
+ions présents dans les pores.

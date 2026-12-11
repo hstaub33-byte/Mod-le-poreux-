@@ -1,110 +1,162 @@
-﻿\section{Paramètres nécessaires aux simulations}
+﻿% !TEX root = main.tex
+\section{Paramètres nécessaires aux simulations}
+\label{sec:parametres}
 
-Cette annexe rassemble les paramètres physiques nécessaires à la mise en œuvre des
-différents modèles présentés dans ce document. Les tableaux suivants ont également
-pour objectif de servir de support de discussion avec les expérimentateurs afin
-d'identifier les paramètres disponibles, ceux pouvant être mesurés et ceux devant
-être estimés à partir de la littérature ou ajustés.
+Cette annexe rassemble les paramètres physiques nécessaires à la mise en œuvre
+des différents modèles présentés dans ce document. Les tableaux suivants ont
+également pour objectif de servir de support de discussion avec les
+expérimentateurs, afin d'identifier les paramètres disponibles, ceux pouvant
+être mesurés et ceux devant être estimés à partir de la littérature ou
+ajustés. La colonne « Clé » donne, lorsqu'il existe, le nom du paramètre dans
+le fichier \texttt{donnees\_EC.ini} (tableau~\ref{tab:cles_ec}).
 
 \subsection{Géométrie de l'électrode}
 
 \begin{table}[H]
 \centering
-\begin{tabular}{llll}
+\small
+\begin{tabular}{lllll}
 \hline
-Paramètre & Symbole & Unité & Valeur \\
+Paramètre & Symbole & Unité & Clé & Valeur \\
 \hline
-Épaisseur de l'électrode & $l_e$ & m & \\
-Porosité & $\varepsilon_l$ & -- & \\
-Fraction volumique solide & $\varepsilon_s$ & -- & \\
-Aire interfaciale spécifique & $a_v$ & m$^{-1}$ & \\
-Diamètre moyen des pores & $d_p$ & m & \\
-Tortuosité & $\tau$ & -- & \\
-Couverture catalytique & $\theta$ & -- & \\
+Positions du collecteur et de l'interface & $L_m$, $L_b$ & m & \texttt{Lm}, \texttt{Lb} & \\
+Épaisseur de l'électrode & $l_e = L_b - L_m$ & m & -- & \\
+Porosité & $\varepsilon_l$ & -- & \texttt{eps\_l} & \\
+Fraction volumique solide & $\varepsilon_s$ & -- & \texttt{eps\_s} & \\
+Aire interfaciale spécifique & $a_v$ & m$^{-1}$ & -- & \\
+Couverture catalytique & $\theta$ & -- & -- & \\
+Aire catalytique spécifique & $a_v^{\mathrm{cat}} = \theta\,a_v$ & m$^{-1}$ & \texttt{av\_cat} & \\
+Taille caractéristique des pores & $\ell_p$ & m & -- & \\
+Tortuosité & $\tau$ & -- & -- & \\
 \hline
 \end{tabular}
-\caption{Paramètres géométriques de l'électrode poreuse.}
+\caption{Paramètres géométriques de l'électrode poreuse. En l'absence de gaz
+dans les pores, $\varepsilon_s = 1 - \varepsilon_l$.}
+\label{tab:param_geom}
 \end{table}
 
 \subsection{Transport des espèces}
 
+Pour chaque espèce suivie, neutre ou ionique, il faut son nombre de charge,
+son coefficient de diffusion et sa concentration dans la phase homogène. Les
+ions de l'électrolyte support (par exemple \ce{K+} et \ce{HCO3-}) sont
+indispensables : ce sont eux qui fixent la conductivité ionique de
+l'électrolyte.
+
 \begin{table}[H]
 \centering
-\begin{tabular}{llll}
+\small
+\begin{tabular}{lllll}
 \hline
-Paramètre & Symbole & Unité & Valeur \\
+Paramètre & Symbole & Unité & Clé & Valeur \\
 \hline
-Diffusion du \ce{CO2} & $D_{\ce{CO2}}$ & m$^2$ s$^{-1}$ & \\
-Diffusion du \ce{CO} & $D_{\ce{CO}}$ & m$^2$ s$^{-1}$ & \\
-Diffusion de \ce{H2} & $D_{\ce{H2}}$ & m$^2$ s$^{-1}$ & \\
-Diffusion effective du \ce{CO2} & $D_{\ce{CO2}}^{\mathrm{eff}}$ & m$^2$ s$^{-1}$ & \\
-Diffusion effective du \ce{CO} & $D_{\ce{CO}}^{\mathrm{eff}}$ & m$^2$ s$^{-1}$ & \\
-Diffusion effective de \ce{H2} & $D_{\ce{H2}}^{\mathrm{eff}}$ & m$^2$ s$^{-1}$ & \\
-Vitesse moyenne de l'électrolyte & $v$ & m s$^{-1}$ & \\
-Coefficient de dispersion & $D^{\mathrm{disp}}$ & m$^2$ s$^{-1}$ & \\
+Nombre de charge & $z_i$ & -- & \texttt{z} & \\
+Coefficient de diffusion moléculaire & $D_i$ & m$^2$\,s$^{-1}$ & -- & \\
+Coefficient de diffusion effectif & $D_i^{\mathrm{eff}}$ & m$^2$\,s$^{-1}$ & \texttt{D\_eff} & \\
+Coefficient de diffusion total & $D_i^{\mathrm{tot}}$ & m$^2$\,s$^{-1}$ & \texttt{D\_tot} & \\
+Coefficient de dispersion & $D^{\mathrm{disp}}$ & m$^2$\,s$^{-1}$ & -- & \\
+Vitesse moyenne de l'électrolyte & $\|\vec{v}\|$ & m\,s$^{-1}$ & -- & \\
 \hline
 \end{tabular}
-\caption{Paramètres de transport.}
+\caption{Paramètres de transport, à donner pour chaque espèce
+(\ce{CO2}, \ce{CO}, \ce{H2}, ions). On peut donner $D_i^{\mathrm{eff}}$
+directement, ou le déduire de $D_i$ et de la tortuosité ;
+$D_i^{\mathrm{tot}} = \varepsilon_l D_i^{\mathrm{eff}} + D^{\mathrm{disp}}$.
+La vitesse normale est nulle dans la configuration étudiée ; la vitesse
+latérale sert à estimer $D^{\mathrm{disp}}$.}
+\label{tab:param_transport}
 \end{table}
 
 \subsection{Conditions opératoires}
 
 \begin{table}[H]
 \centering
-\begin{tabular}{llll}
+\small
+\begin{tabular}{lllll}
 \hline
-Paramètre & Symbole & Unité & Valeur \\
+Paramètre & Symbole & Unité & Clé & Valeur \\
 \hline
-Température & $T$ & K & \\
-Pression & $P$ & Pa & \\
-Concentration en \ce{CO2} dans la phase homogène & $C_{\ce{CO2}}^{\mathrm{hom}}$ & mol m$^{-3}$ & \\
-Concentration en \ce{CO} dans la phase homogène & $C_{\ce{CO}}^{\mathrm{hom}}$ & mol m$^{-3}$ & \\
-pH & -- & -- & \\
-Composition de l'électrolyte & -- & -- & \\
+Température & $T$ & K & \texttt{T} & \\
+Pression partielle de \ce{CO2} & $P_{\ce{CO2}}$ & Pa & -- & \\
+Constante de Henry du \ce{CO2} & $H_{\ce{CO2}}$ & mol\,m$^{-3}$Pa$^{-1}$ & -- & \\
+Concentrations dans la phase homogène & $C_i^{\mathrm{hom}}$ & mol\,m$^{-3}$ & \texttt{C\_hom} & \\
+pH de la phase homogène & -- & -- & -- & \\
+Composition de l'électrolyte & -- & -- & -- & \\
+Permittivité relative de l'électrolyte & $\varepsilon_r$ & -- & -- & \\
+Potentiel appliqué au collecteur & $E$ & V & \texttt{E} & \\
+Potentiel de l'électrolyte (référence) & $\varphi_l^{\mathrm{hom}}$ & V & \texttt{phi\_l\_hom} & \\
 \hline
 \end{tabular}
-\caption{Conditions expérimentales.}
+\caption{Conditions opératoires. La concentration en \ce{CO2} dissous peut se
+déduire de sa pression partielle, $C_{\ce{CO2}}^{\mathrm{hom}} = H_{\ce{CO2}}\,P_{\ce{CO2}}$.
+La permittivité ne sert qu'à évaluer la longueur de Debye
+(section~\ref{sec:adim}). En mode couplé, $E$ est fourni par le modèle du
+semi-conducteur.}
+\label{tab:param_operatoires}
 \end{table}
 
-\subsection{Paramètres électrochimiques}
+\subsection{Paramètres électriques}
 
 \begin{table}[H]
 \centering
-\begin{tabular}{llll}
+\small
+\begin{tabular}{lllll}
 \hline
-Paramètre & Symbole & Unité & Valeur \\
+Paramètre & Symbole & Unité & Clé & Valeur \\
 \hline
-Potentiel appliqué & $E$ & V & \\
-Potentiel d'équilibre de référence & $E_{\mathrm{eq}}^{\mathrm{ref}}$ & V & \\
-Densité de courant d'échange de référence & $j_{0,\mathrm{ref}}$ & A m$^{-2}$ & \\
-Concentrations de référence & $C_{\ce{CO2}}^{\mathrm{ref}}$, $C_{\ce{CO}}^{\mathrm{ref}}$ & mol m$^{-3}$ & \\
-Coefficient anodique & $\alpha_a$ & -- & \\
-Coefficient cathodique & $\alpha_c$ & -- & \\
-Nombre d'électrons & $n_e$ & -- & \\
-Conductivité du solide & $\sigma_s$ & S m$^{-1}$ & \\
-Conductivité effective & $\sigma^{\mathrm{eff}}$ & S m$^{-1}$ & \\
-Capacité de double couche (si transitoire) & $C_{dl}$ & F m$^{-2}$ & \\
+Conductivité intrinsèque du solide & $\sigma_s$ & S\,m$^{-1}$ & -- & \\
+Conductivité effective du solide & $\sigma^{\mathrm{eff}}$ & S\,m$^{-1}$ & \texttt{sigma\_eff} & \\
+Résistance de contact collecteur/électrode & $R_c$ & $\Omega$\,m$^2$ & -- & \\
+Capacité de double couche (si transitoire) & $C_{dl}$ & F\,m$^{-2}$ & -- & \\
 \hline
 \end{tabular}
-\caption{Paramètres électrochimiques.}
+\caption{Paramètres électriques de la phase solide et de l'interface.}
+\label{tab:param_elec}
 \end{table}
 
-\subsection{Réaction étudiée}
+\subsection{Cinétique des réactions}
 
 \begin{table}[H]
 \centering
-\begin{tabular}{llll}
+\small
+\begin{tabular}{lllll}
 \hline
-Paramètre & Symbole & Unité & Valeur \\
+Paramètre & Symbole & Unité & Clé & Valeur \\
 \hline
-Coefficient cinétique cathodique apparent & $k_r(\eta_{\mathrm{ref}})$ & m s$^{-1}$ & \\
-ou densité de courant d'échange de référence & $j_{0,\mathrm{ref}}$ & A m$^{-2}$ & \\
-Constantes de vitesse (si disponibles) & -- & -- & \\
-Sélectivité CO & -- & \% & \\
-Densité de courant totale & $j$ & A m$^{-2}$ & \\
+Coefficients stœchiométriques & $\nu_i$ & -- & \texttt{nu\_<espece>} & \\
+Nombre d'électrons & $n_e$ & -- & \texttt{ne} & \\
+Potentiel d'équilibre de référence & $E_{\mathrm{eq}}^{\mathrm{ref}}$ & V & \texttt{E\_eq\_ref} & \\
+Concentration de référence & $C^{\mathrm{ref}}$ & mol\,m$^{-3}$ & \texttt{C\_ref} & \\
+Courant d'échange de référence & $j_{0,\mathrm{ref}}$ & A\,m$^{-2}$ & \texttt{j0\_ref} & \\
+Coefficient de transfert cathodique & $\alpha_c$ & -- & \texttt{alpha\_c} & \\
+Coefficient de transfert anodique & $\alpha_a$ & -- & \texttt{alpha\_a} & \\
+Ordres, branche cathodique & $\gamma_i^c$ & -- & \texttt{ordre\_c\_<espece>} & \\
+Ordres, branche anodique & $\gamma_i^a$ & -- & \texttt{ordre\_a\_<espece>} & \\
+Constantes des réactions en volume & -- & -- & -- & \\
 \hline
 \end{tabular}
-\caption{Paramètres cinétiques.}
+\caption{Paramètres cinétiques, à donner pour chaque réaction
+(réduction du \ce{CO2}, dégagement d'hydrogène). Dans la limite de Tafel, le
+coefficient cinétique apparent $k_r(\eta_{\mathrm{ref}})$ s'en déduit
+(section~\ref{sec:simplifications}). Les constantes des réactions
+acido-basiques en volume ne servent qu'aux extensions de la
+section~\ref{sec:limites}.}
+\label{tab:param_cinetique}
 \end{table}
 
-\vspace{0.5cm}
+\subsection{Grandeurs mesurées pour la comparaison}
+
+\begin{table}[H]
+\centering
+\begin{tabular}{lll}
+\hline
+Grandeur & Symbole & Unité \\
+\hline
+Densité de courant totale en fonction du potentiel & $I(E)$ & A\,m$^{-2}$ \\
+Rendement faradique en \ce{CO} & $\mathrm{FE}_{\ce{CO}}$ & \% \\
+Rendement faradique en \ce{H2} & $\mathrm{FE}_{\ce{H2}}$ & \% \\
+\hline
+\end{tabular}
+\caption{Grandeurs expérimentales à comparer aux résultats des simulations.}
+\label{tab:mesures}
+\end{table}

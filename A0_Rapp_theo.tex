@@ -1,6 +1,6 @@
-﻿\appendix
-
+﻿% !TEX root = main.tex
 \section{Rappels théoriques}
+\label{sec:rappels}
 
 Les outils mathématiques de la prise de moyenne volumique utilisés dans ce
 document sont rappelés ci-dessous~\cite{whitakerMethodVolumeAveraging1999}.
@@ -28,7 +28,7 @@ suppose en outre la séparation des échelles,
 $\ell_p \ll r_0 \ll l_e$, discutée dans la section~\ref{sec:homogeneisation} consacrée à
 l'homogénéisation.
 
-\paragraph{Moyennes volumiques :}
+\paragraph{Moyennes volumiques.}
 On considère une grandeur $g$ définie uniquement dans le volume fluide $V_l$.
 On définit sa moyenne sur le volume total $V$ (fluide + solide) par :
 
@@ -55,7 +55,7 @@ On définit de la même façon, pour une grandeur définie dans le solide, la mo
 intrinsèque $\avg{g}^s = \frac{1}{V_s}\int_{V_s} g\, dV$, avec
 $\avg{g} = \varepsilon_s \avg{g}^s$ et $\varepsilon_s = V_s/V$.
 
-\paragraph{Moyenne surfacique :}
+\paragraph{Moyenne surfacique.}
 Pour une grandeur $g$ définie sur la partie catalytique de l'interface, on
 définit sa moyenne surfacique, ou moyenne interfaciale, par :
 
@@ -63,8 +63,17 @@ définit sa moyenne surfacique, ou moyenne interfaciale, par :
 \avg{g}^{sf} = \frac{1}{A_{sf}^{\mathrm{cat}}}\int_{A_{sf}^{\mathrm{cat}}} g\, dA
 \label{eq:moy_surf}
 \end{equation}
+Avec l'aire catalytique spécifique $a_v^{\mathrm{cat}} = A_{sf}^{\mathrm{cat}}/V$
+définie à la section~\ref{sec:homogeneisation}, une intégrale sur la partie
+catalytique de l'interface rapportée au volume $V$ s'écrit
+\begin{equation}
+\frac{1}{V}\int_{A_{sf}^{\mathrm{cat}}} g\, dA = a_v^{\mathrm{cat}}\avg{g}^{sf} .
+\label{eq:surf_vol}
+\end{equation}
+C'est sous cette forme que les termes de réaction apparaissent dans les
+équations homogénéisées.
 
-\paragraph{Théorème de Green--Ostrogradski (théorème de la divergence) :}
+\paragraph{Théorème de Green--Ostrogradski (théorème de la divergence).}
 Ce théorème, également appelé théorème de flux--divergence, relie une
 intégrale de volume à une intégrale de surface. Pour un champ vectoriel
 $\vec{g}$ continûment dérivable dans un volume $V$ délimité par une surface
@@ -84,13 +93,13 @@ scalaire $g$ :
 \label{eq:gauss}
 \end{equation}
 
-\paragraph{Théorème de la moyenne spatiale :}
+\paragraph{Théorème de la moyenne spatiale.}
 Ce théorème, appelé \emph{spatial averaging theorem} dans la littérature
-anglophone, relie la moyenne du gradient d'une grandeur $g$ au gradient de sa
-moyenne, avec un terme de correction sur l'interface $A_{sf}$ entre le fluide
-et le solide. Il suppose que le volume de prise de moyenne est simplement
-translaté lorsque sa position varie, sans changer de taille, de forme ni
-d'orientation :
+anglophone, relie la moyenne du gradient d'une grandeur $g$ définie dans le fluide au
+gradient de sa moyenne, avec un terme de correction sur l'interface $A_{sf}$
+entre le fluide et le solide. Il repose sur la première hypothèse ci-dessus :
+le volume de prise de moyenne est simplement translaté lorsque sa position
+varie :
 
 \begin{equation}
 \avg{\Grad g} = \Grad\avg{g} + \frac{1}{V}\int_{A_{sf}} g\,\vec{n}\, dA \label{eq:moy_spatiale}
@@ -123,7 +132,7 @@ Les mêmes relations s'appliquent à la phase solide, en remplaçant $V_l$ par
 $V_s$, $\varepsilon_l$ par $\varepsilon_s$ et $\vec{n}$ par
 $\vec{n}_s = -\vec{n}$.
 
-\paragraph{Théorème de transport (règle de Leibniz) :}
+\paragraph{Théorème de transport (règle de Leibniz).}
 Ce théorème permet d'échanger la moyenne et la dérivée temporelle. Le volume de
 prise de moyenne $V$ ne dépendant pas du temps, seule l'interface $A_{sf}$
 peut se déplacer, à une vitesse notée $\vec{w}$ ; le volume de liquide $V_l$
@@ -147,7 +156,3 @@ $\varepsilon_l$ est alors indépendante du temps :
 \begin{equation}
 \left\langle \frac{\partial g}{\partial t} \right\rangle = \frac{\partial \avg{g}}{\partial t} \label{eq:transport}
 \end{equation}
-
-\bigskip
-
-% ============================================================
