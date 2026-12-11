@@ -1,107 +1,112 @@
-﻿\section{Modèle retenu : application au CO$_2$ et CO}
+﻿% !TEX root = main.tex
+\section{Modèle retenu : application au CO$_2$ et CO}
+\label{sec:mod_act}
 
-Dans un premier temps, on retient le modèle réduit obtenu à partir de
-l'approche de Thiele. Le transport est supposé purement diffusif, le
-système est considéré en régime stationnaire, et les effets de migration,
-de convection et de chute ohmique sont négligés~\cite{blakeAnalyticalModellingCO2021}.
+Dans un premier temps, on retient le modèle réduit obtenu à la
+section~\ref{sec:simplifications} : le transport est supposé purement
+diffusif, le système est considéré en régime stationnaire, et les effets de
+migration, de convection et de chute ohmique sont négligés (hypothèses 1
+à 5)~\cite{blakeAnalyticalModellingCO2021}.
 
-On considère uniquement deux espèces : le CO$_2$, consommé par la
-réaction, et le CO, produit par cette même réaction. La réaction globale
-est représentée sous la forme simplifiée :
+On ne suit que les deux espèces carbonées de la réaction : le \ce{CO2},
+consommé, et le \ce{CO}, produit. La réaction est alors représentée sous la
+forme simplifiée
 \begin{equation}
-\mathrm{CO_2 \longrightarrow CO}.
+\ce{CO2 -> CO},
 \end{equation}
+avec $\nu_{\ce{CO2}} = -1$ et $\nu_{\ce{CO}} = +1$. Cette écriture ne décrit
+pas explicitement les espèces ioniques, l'eau, ni les intermédiaires
+réactionnels : elle sert uniquement à construire un premier modèle
+diffusion--réaction pour les deux espèces carbonées. Dans cette section, les
+concentrations $\avg{C_{\ce{CO2}}}^l$ et $\avg{C_{\ce{CO}}}^l$ désignent les
+concentrations moyennes intrinsèques dans la phase liquide du milieu poreux.
 
-Dans cette section, les concentrations désignent les grandeurs moyennées
-dans la phase liquide du milieu poreux. On note donc
-$\left\langle C_{\ce{CO2}}\right\rangle^l$ et
-$\left\langle C_{\ce{CO}}\right\rangle^l$ les concentrations moyennes de
-\ce{CO2} et de \ce{CO}.
-
-Cette écriture ne décrit pas explicitement les espèces ioniques, l'eau,
-ni les intermédiaires réactionnels. Elle sert uniquement à construire un
-premier modèle diffusion--réaction pour les deux espèces carbonées.
-
-Le système étudié est donc :
+Dans la limite de Tafel cathodique (hypothèse 5), la branche anodique,
+c'est-à-dire l'oxydation du \ce{CO}, est négligée : la vitesse de réaction ne
+dépend que de la concentration en \ce{CO2}. Avec
+$\avg{R_i}^{sf} = \nu_i\,k_r(\eta_{\mathrm{ref}})\avg{C_{\ce{CO2}}}^l$,
+l'équation~\eqref{eq:diff_reaction} donne le système
 \begin{equation}
 \begin{cases}
 \varepsilon_l D_{\ce{CO2}}^{\mathrm{eff}}
-\dfrac{d^2 \left\langle C_{\ce{CO2}}\right\rangle^l}{dz^2}
+\dfrac{d^2 \avg{C_{\ce{CO2}}}^l}{dz^2}
 =
 a_v^{\mathrm{cat}}
 k_r(\eta_{\mathrm{ref}})
-\left\langle C_{\ce{CO2}}\right\rangle^l,
+\avg{C_{\ce{CO2}}}^l,
 \\[0.4cm]
 \varepsilon_l D_{\ce{CO}}^{\mathrm{eff}}
-\dfrac{d^2 \left\langle C_{\ce{CO}}\right\rangle^l}{dz^2}
+\dfrac{d^2 \avg{C_{\ce{CO}}}^l}{dz^2}
 =
 -
 a_v^{\mathrm{cat}}
 k_r(\eta_{\mathrm{ref}})
-\left\langle C_{\ce{CO2}}\right\rangle^l.
+\avg{C_{\ce{CO2}}}^l .
 \end{cases}
+\label{eq:sys_CO2_CO}
 \end{equation}
-
 Le signe positif au second membre de l'équation du \ce{CO2} traduit sa
-consommation, le signe négatif pour le \ce{CO} sa production, les deux espèces
-étant couplées par la stœchiométrie $1:1$ de la réaction.
+consommation, le signe négatif pour le \ce{CO} sa production. Les deux
+espèces sont couplées par la stœchiométrie $1:1$ de la réaction, et le
+couplage est à sens unique : le \ce{CO2} se résout seul, puis le \ce{CO} s'en
+déduit.
 
-Avec la coordonnée adimensionnée $\zeta$ et le module de Thiele $\phi$
-définis précédemment, le système s'écrit :
+Avec la coordonnée adimensionnée $\zeta = (z - L_m)/l_e$ et le module de
+Thiele $\phi$ définis à la section~\ref{sec:simplifications}, le système
+s'écrit
 \begin{equation}
 \begin{cases}
-\dfrac{d^2 \left\langle C_{\ce{CO2}}\right\rangle^l}{d\zeta^2}
+\dfrac{d^2 \avg{C_{\ce{CO2}}}^l}{d\zeta^2}
 =
 \phi^2
-\left\langle C_{\ce{CO2}}\right\rangle^l,
+\avg{C_{\ce{CO2}}}^l,
 \\[0.4cm]
-\dfrac{d^2 \left\langle C_{\ce{CO}}\right\rangle^l}{d\zeta^2}
+\dfrac{d^2 \avg{C_{\ce{CO}}}^l}{d\zeta^2}
 =
--
-\dfrac{
-a_v^{\mathrm{cat}}
-k_r(\eta_{\mathrm{ref}})
-l_e^2
-}{
-\varepsilon_l D_{\ce{CO}}^{\mathrm{eff}}
-}
-\left\langle C_{\ce{CO2}}\right\rangle^l.
+-\,\phi^2\,
+\dfrac{D_{\ce{CO2}}^{\mathrm{eff}}}{D_{\ce{CO}}^{\mathrm{eff}}}\,
+\avg{C_{\ce{CO2}}}^l .
 \end{cases}
 \end{equation}
-
-On impose une concentration fixée à l'interface avec la phase homogène et un flux
-nul à la paroi :
-
+On impose la concentration à l'interface avec la phase homogène et un flux
+nul au collecteur :
 \begin{align}
-\left\langle C_{\ce{CO2}}\right\rangle^l(1) &= C_{\ce{CO2}}^{\mathrm{hom}},
+\avg{C_{\ce{CO2}}}^l(1) &= C_{\ce{CO2}}^{\mathrm{hom}},
 &
-\frac{d \left\langle C_{\ce{CO2}}\right\rangle^l}{d\zeta}(0) &= 0,\\
-\left\langle C_{\ce{CO}}\right\rangle^l(1) &= C_{\ce{CO}}^{\mathrm{hom}},
+\frac{d \avg{C_{\ce{CO2}}}^l}{d\zeta}(0) &= 0,\\
+\avg{C_{\ce{CO}}}^l(1) &= C_{\ce{CO}}^{\mathrm{hom}},
 &
-\frac{d \left\langle C_{\ce{CO}}\right\rangle^l}{d\zeta}(0) &= 0.
+\frac{d \avg{C_{\ce{CO}}}^l}{d\zeta}(0) &= 0.
 \end{align}
 
-La solution analytique pour le CO$_2$ est :
-
+\paragraph{Profil de \ce{CO2}.} C'est le problème de la
+section~\ref{sec:thiele}, dont la solution~\eqref{eq:profil_thiele} donne
 \begin{equation}
 \boxed{
-\left\langle C_{\ce{CO2}}\right\rangle^l(\zeta)
+\avg{C_{\ce{CO2}}}^l(\zeta)
 =
 C_{\ce{CO2}}^{\mathrm{hom}}
-\frac{
-\cosh(\phi\zeta)
-}
-{\cosh(\phi)}
+\frac{\cosh(\phi\zeta)}{\cosh(\phi)}
 }
 \end{equation}
 
-Le CO étant produit localement à partir de la consommation du CO$_2$,
-son profil est obtenu en injectant la solution précédente dans l'équation
-de conservation du CO. On obtient :
-
+\paragraph{Profil de \ce{CO}.} En sommant les deux équations
+de~\eqref{eq:sys_CO2_CO} et en divisant par $\varepsilon_l$, les seconds
+membres s'annulent :
+\begin{equation}
+\frac{d^2}{dz^2}\left(
+D_{\ce{CO2}}^{\mathrm{eff}}\avg{C_{\ce{CO2}}}^l
++ D_{\ce{CO}}^{\mathrm{eff}}\avg{C_{\ce{CO}}}^l
+\right) = 0 .
+\end{equation}
+La quantité entre parenthèses est donc affine en $z$ ; sa dérivée étant
+nulle au collecteur, elle est constante et égale à sa valeur à l'interface.
+Physiquement, chaque molécule de \ce{CO2} qui entre dans l'électrode en
+ressort sous forme de \ce{CO} : le flux diffusif de \ce{CO2} entrant est égal
+en tout point au flux de \ce{CO} sortant. On en déduit
 \begin{equation}
 \boxed{
-\left\langle C_{\ce{CO}}\right\rangle^l(\zeta)
+\avg{C_{\ce{CO}}}^l(\zeta)
 =
 C_{\ce{CO}}^{\mathrm{hom}}
 +
@@ -110,14 +115,30 @@ C_{\ce{CO}}^{\mathrm{hom}}
 C_{\ce{CO2}}^{\mathrm{hom}}
 \left[
 1-
-\frac{
-\cosh(\phi\zeta)
-}
-{\cosh(\phi)}
+\frac{\cosh(\phi\zeta)}{\cosh(\phi)}
 \right]
 }
+\label{eq:profil_CO}
 \end{equation}
+La concentration en \ce{CO} est maximale au collecteur, où elle vaut
+\begin{equation}
+\avg{C_{\ce{CO}}}^l(0)
+=
+C_{\ce{CO}}^{\mathrm{hom}}
++
+\frac{D_{\ce{CO2}}^{\mathrm{eff}}}{D_{\ce{CO}}^{\mathrm{eff}}}
+C_{\ce{CO2}}^{\mathrm{hom}}
+\left[1 - \frac{1}{\cosh(\phi)}\right] .
+\end{equation}
+Pour $\phi \gg 1$, le \ce{CO2} est entièrement consommé avant d'atteindre le
+collecteur, et la surconcentration en \ce{CO} tend vers
+$(D_{\ce{CO2}}^{\mathrm{eff}}/D_{\ce{CO}}^{\mathrm{eff}})\,C_{\ce{CO2}}^{\mathrm{hom}}$.
+Comme les deux espèces traversent le même milieu poreux, ce rapport ne dépend
+pas de la microstructure et se réduit au rapport des coefficients de
+diffusion moléculaire si les deux espèces ont la même tortuosité.
 
-Ce modèle constitue le premier cas test retenu pour les simulations.
-Il permet d'étudier l'influence du module de Thiele sur la pénétration
-du CO$_2$ dans l'électrode et sur la formation locale de CO.
+Ce modèle analytique sert de solution de référence : il permet d'étudier
+l'influence du module de Thiele sur la pénétration du \ce{CO2} dans
+l'électrode et sur la formation locale de \ce{CO}, et de valider le code de
+la section~\ref{sec:modelisation} dans la limite où les hypothèses 1 à 5 sont
+vérifiées.
